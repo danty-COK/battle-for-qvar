@@ -1,0 +1,26 @@
+{
+  "unit": "pikenyr",
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "pixelsPerUnit": 64,
+  "pivot": [
+    0.5,
+    0.125
+  ],
+  "facing": "right",
+  "animations": {
+    "idle": {
+      "file": "pikenyr_idle.png",
+      "frames": 4,
+      "fps": 6,
+      "loop": true
+    },
+    "attack": {
+      "file": "pikenyr_attack.png",
+      "frames": 6,
+      "fps": 12,
+      "loop": false,
+      "hitFrame": 3
+    }
+  }
+}
