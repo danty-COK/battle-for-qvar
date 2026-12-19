@@ -704,5 +704,15 @@
       "conceal": false,
       "recruit": false
     }
-  ]
+  ],
+  "overlays": [
+    "hex_overlay_grid.png",
+    "hex_overlay_select.png",
+    "hex_overlay_move.png",
+    "hex_overlay_attack.png",
+    "hex_overlay_fog.png"
+  ],
+  "notes": {
+    "deep": "Samostatné dílky hluboké řeky dokreslené z mělké řeky (tmavší, s proudem); originál v6 kreslí řeku jen jako vrstvu celé mapy."
+  }
 }

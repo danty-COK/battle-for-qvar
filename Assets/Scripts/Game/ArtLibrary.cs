@@ -98,9 +98,6 @@ namespace Qvar.Game
                 TerrainKeys[t] = key;
             }
             if (t == Terrain.Keep) tint = new Color(0.85f, 0.8f, 0.75f);
-            // samostatné dílky "deep" jsou ve zdroji v6 skoro černé (řeku kreslí až ground.cjs jako souvislou vrstvu),
-            // proto zatím ztmavená mělká řeka
-            if (t == Terrain.Deep) { key = "shallow"; tint = new Color(0.5f, 0.62f, 0.85f); }
 
             if (!TerrainCache.TryGetValue(key, out var variants))
             {
@@ -134,7 +131,7 @@ namespace Qvar.Game
         public static Sprite Overlay(string name)
         {
             if (OverlayCache.TryGetValue(name, out var s)) return s;
-            var tex = Resources.Load<Texture2D>($"{Root}Terrain/hex_overlay_{name}");
+            var tex = Resources.Load<Texture2D>($"{Root}Terrain_v6/hex_overlay_{name}");
             s = tex != null
                 ? MakeSprite(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f))
                 : Placeholders.HexOverlay(name);
