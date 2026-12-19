@@ -1,0 +1,1584 @@
+{
+  "layout": "odd-q",
+  "width": 15,
+  "height": 11,
+  "terrain": [
+    {
+      "id": "meadow",
+      "name": "Louka",
+      "profiles": {
+        "P": [
+          1,
+          40
+        ],
+        "J": [
+          1,
+          40
+        ],
+        "L": [
+          1,
+          40
+        ],
+        "F": [
+          1,
+          40
+        ],
+        "O": [
+          1,
+          30
+        ]
+      },
+      "vision": 0,
+      "heal": 0,
+      "gold": 0,
+      "conceal": false,
+      "recruit": false
+    },
+    {
+      "id": "steppe",
+      "name": "Step",
+      "profiles": {
+        "P": [
+          1,
+          30
+        ],
+        "J": [
+          1,
+          40
+        ],
+        "L": [
+          1,
+          40
+        ],
+        "F": [
+          1,
+          40
+        ],
+        "O": [
+          1,
+          30
+        ]
+      },
+      "vision": 0,
+      "heal": 0,
+      "gold": 0,
+      "conceal": false,
+      "recruit": false
+    },
+    {
+      "id": "woods",
+      "name": "Listnatý les",
+      "profiles": {
+        "P": [
+          2,
+          50
+        ],
+        "J": [
+          3,
+          30
+        ],
+        "L": [
+          1,
+          60
+        ],
+        "F": [
+          1,
+          40
+        ],
+        "O": [
+          2,
+          40
+        ]
+      },
+      "vision": 0,
+      "heal": 0,
+      "gold": 0,
+      "conceal": false,
+      "recruit": false
+    },
+    {
+      "id": "forest",
+      "name": "Hluboký les",
+      "profiles": {
+        "P": [
+          3,
+          60
+        ],
+        "J": [
+          4,
+          20
+        ],
+        "L": [
+          1,
+          70
+        ],
+        "F": [
+          1,
+          30
+        ],
+        "O": [
+          3,
+          40
+        ]
+      },
+      "vision": -1,
+      "heal": 0,
+      "gold": 0,
+      "conceal": true,
+      "recruit": false
+    },
+    {
+      "id": "hills",
+      "name": "Kopce",
+      "profiles": {
+        "P": [
+          2,
+          60
+        ],
+        "J": [
+          2,
+          40
+        ],
+        "L": [
+          1,
+          60
+        ],
+        "F": [
+          1,
+          40
+        ],
+        "O": [
+          1,
+          40
+        ]
+      },
+      "vision": 1,
+      "heal": 0,
+      "gold": 0,
+      "conceal": false,
+      "recruit": false
+    },
+    {
+      "id": "mountains",
+      "name": "Hory",
+      "profiles": {
+        "P": [
+          3,
+          60
+        ],
+        "J": null,
+        "L": [
+          2,
+          70
+        ],
+        "F": [
+          1,
+          40
+        ],
+        "O": [
+          2,
+          50
+        ]
+      },
+      "vision": 2,
+      "heal": 0,
+      "gold": 0,
+      "conceal": false,
+      "recruit": false
+    },
+    {
+      "id": "swamp",
+      "name": "Bažina",
+      "profiles": {
+        "P": [
+          3,
+          30
+        ],
+        "J": null,
+        "L": [
+          2,
+          50
+        ],
+        "F": [
+          1,
+          40
+        ],
+        "O": [
+          2,
+          40
+        ]
+      },
+      "vision": 0,
+      "heal": 0,
+      "gold": 0,
+      "conceal": false,
+      "recruit": false
+    },
+    {
+      "id": "shallow",
+      "name": "Mělká řeka",
+      "profiles": {
+        "P": [
+          3,
+          20
+        ],
+        "J": [
+          3,
+          20
+        ],
+        "L": [
+          2,
+          30
+        ],
+        "F": [
+          1,
+          40
+        ],
+        "O": [
+          2,
+          40
+        ]
+      },
+      "vision": 0,
+      "heal": 0,
+      "gold": 0,
+      "conceal": false,
+      "recruit": false
+    },
+    {
+      "id": "deep",
+      "name": "Hluboká řeka",
+      "profiles": {
+        "P": null,
+        "J": null,
+        "L": null,
+        "F": [
+          1,
+          40
+        ],
+        "O": null
+      },
+      "vision": 0,
+      "heal": 0,
+      "gold": 0,
+      "conceal": false,
+      "recruit": false
+    },
+    {
+      "id": "ford",
+      "name": "Brod",
+      "profiles": {
+        "P": [
+          2,
+          30
+        ],
+        "J": [
+          2,
+          30
+        ],
+        "L": [
+          1,
+          40
+        ],
+        "F": [
+          1,
+          40
+        ],
+        "O": [
+          1,
+          40
+        ]
+      },
+      "vision": 0,
+      "heal": 0,
+      "gold": 0,
+      "conceal": false,
+      "recruit": false
+    },
+    {
+      "id": "road",
+      "name": "Cesta",
+      "profiles": {
+        "P": [
+          1,
+          30
+        ],
+        "J": [
+          1,
+          40
+        ],
+        "L": [
+          1,
+          40
+        ],
+        "F": [
+          1,
+          40
+        ],
+        "O": [
+          1,
+          30
+        ]
+      },
+      "vision": 0,
+      "heal": 0,
+      "gold": 0,
+      "conceal": false,
+      "recruit": false
+    },
+    {
+      "id": "bridge",
+      "name": "Most",
+      "profiles": {
+        "P": [
+          1,
+          30
+        ],
+        "J": [
+          1,
+          30
+        ],
+        "L": [
+          1,
+          40
+        ],
+        "F": [
+          1,
+          40
+        ],
+        "O": [
+          2,
+          20
+        ]
+      },
+      "vision": 0,
+      "heal": 0,
+      "gold": 0,
+      "conceal": false,
+      "recruit": false
+    },
+    {
+      "id": "village",
+      "name": "Vesnice",
+      "profiles": {
+        "P": [
+          1,
+          60
+        ],
+        "J": [
+          2,
+          40
+        ],
+        "L": [
+          1,
+          60
+        ],
+        "F": [
+          1,
+          40
+        ],
+        "O": [
+          2,
+          40
+        ]
+      },
+      "vision": 0,
+      "heal": 8,
+      "gold": 2,
+      "conceal": false,
+      "recruit": false
+    },
+    {
+      "id": "castle",
+      "name": "Hrad",
+      "profiles": {
+        "P": [
+          1,
+          70
+        ],
+        "J": [
+          2,
+          50
+        ],
+        "L": [
+          1,
+          60
+        ],
+        "F": [
+          1,
+          40
+        ],
+        "O": [
+          2,
+          40
+        ]
+      },
+      "vision": 0,
+      "heal": 0,
+      "gold": 0,
+      "conceal": false,
+      "recruit": true
+    },
+    {
+      "id": "ruins",
+      "name": "Ruiny",
+      "profiles": {
+        "P": [
+          2,
+          60
+        ],
+        "J": [
+          3,
+          30
+        ],
+        "L": [
+          1,
+          70
+        ],
+        "F": [
+          1,
+          40
+        ],
+        "O": [
+          2,
+          40
+        ]
+      },
+      "vision": 0,
+      "heal": 0,
+      "gold": 0,
+      "conceal": true,
+      "recruit": false
+    },
+    {
+      "id": "cave",
+      "name": "Jeskyně",
+      "profiles": {
+        "P": [
+          2,
+          50
+        ],
+        "J": null,
+        "L": [
+          1,
+          60
+        ],
+        "F": null,
+        "O": [
+          1,
+          50
+        ]
+      },
+      "vision": -1,
+      "heal": 0,
+      "gold": 0,
+      "conceal": false,
+      "recruit": false
+    },
+    {
+      "id": "pine",
+      "name": "Jehličnatý les",
+      "profiles": {
+        "P": [
+          2,
+          60
+        ],
+        "J": [
+          4,
+          20
+        ],
+        "L": [
+          1,
+          60
+        ],
+        "F": [
+          1,
+          40
+        ],
+        "O": [
+          2,
+          40
+        ]
+      },
+      "vision": -1,
+      "heal": 0,
+      "gold": 0,
+      "conceal": false,
+      "recruit": false
+    }
+  ],
+  "cells": [
+    {
+      "col": 0,
+      "row": 0,
+      "terrainId": "forest",
+      "variant": 1
+    },
+    {
+      "col": 1,
+      "row": 0,
+      "terrainId": "forest",
+      "variant": 2
+    },
+    {
+      "col": 2,
+      "row": 0,
+      "terrainId": "pine",
+      "variant": 2
+    },
+    {
+      "col": 3,
+      "row": 0,
+      "terrainId": "hills",
+      "variant": 2
+    },
+    {
+      "col": 4,
+      "row": 0,
+      "terrainId": "mountains",
+      "variant": 3
+    },
+    {
+      "col": 5,
+      "row": 0,
+      "terrainId": "mountains",
+      "variant": 0
+    },
+    {
+      "col": 6,
+      "row": 0,
+      "terrainId": "mountains",
+      "variant": 1
+    },
+    {
+      "col": 7,
+      "row": 0,
+      "terrainId": "deep",
+      "variant": 0
+    },
+    {
+      "col": 8,
+      "row": 0,
+      "terrainId": "mountains",
+      "variant": 2
+    },
+    {
+      "col": 9,
+      "row": 0,
+      "terrainId": "mountains",
+      "variant": 1
+    },
+    {
+      "col": 10,
+      "row": 0,
+      "terrainId": "cave",
+      "variant": 2
+    },
+    {
+      "col": 11,
+      "row": 0,
+      "terrainId": "hills",
+      "variant": 3
+    },
+    {
+      "col": 12,
+      "row": 0,
+      "terrainId": "hills",
+      "variant": 1
+    },
+    {
+      "col": 13,
+      "row": 0,
+      "terrainId": "steppe",
+      "variant": 3
+    },
+    {
+      "col": 14,
+      "row": 0,
+      "terrainId": "steppe",
+      "variant": 0
+    },
+    {
+      "col": 0,
+      "row": 1,
+      "terrainId": "forest",
+      "variant": 0
+    },
+    {
+      "col": 1,
+      "row": 1,
+      "terrainId": "forest",
+      "variant": 3
+    },
+    {
+      "col": 2,
+      "row": 1,
+      "terrainId": "forest",
+      "variant": 1
+    },
+    {
+      "col": 3,
+      "row": 1,
+      "terrainId": "pine",
+      "variant": 3
+    },
+    {
+      "col": 4,
+      "row": 1,
+      "terrainId": "pine",
+      "variant": 0
+    },
+    {
+      "col": 5,
+      "row": 1,
+      "terrainId": "hills",
+      "variant": 0
+    },
+    {
+      "col": 6,
+      "row": 1,
+      "terrainId": "hills",
+      "variant": 1
+    },
+    {
+      "col": 7,
+      "row": 1,
+      "terrainId": "deep",
+      "variant": 1
+    },
+    {
+      "col": 8,
+      "row": 1,
+      "terrainId": "hills",
+      "variant": 2
+    },
+    {
+      "col": 9,
+      "row": 1,
+      "terrainId": "hills",
+      "variant": 0
+    },
+    {
+      "col": 10,
+      "row": 1,
+      "terrainId": "hills",
+      "variant": 2
+    },
+    {
+      "col": 11,
+      "row": 1,
+      "terrainId": "woods",
+      "variant": 1
+    },
+    {
+      "col": 12,
+      "row": 1,
+      "terrainId": "woods",
+      "variant": 3
+    },
+    {
+      "col": 13,
+      "row": 1,
+      "terrainId": "steppe",
+      "variant": 2
+    },
+    {
+      "col": 14,
+      "row": 1,
+      "terrainId": "steppe",
+      "variant": 1
+    },
+    {
+      "col": 0,
+      "row": 2,
+      "terrainId": "pine",
+      "variant": 1
+    },
+    {
+      "col": 1,
+      "row": 2,
+      "terrainId": "forest",
+      "variant": 2
+    },
+    {
+      "col": 2,
+      "row": 2,
+      "terrainId": "pine",
+      "variant": 2
+    },
+    {
+      "col": 3,
+      "row": 2,
+      "terrainId": "pine",
+      "variant": 0
+    },
+    {
+      "col": 4,
+      "row": 2,
+      "terrainId": "ruins",
+      "variant": 3
+    },
+    {
+      "col": 5,
+      "row": 2,
+      "terrainId": "ruins",
+      "variant": 0
+    },
+    {
+      "col": 6,
+      "row": 2,
+      "terrainId": "pine",
+      "variant": 1
+    },
+    {
+      "col": 7,
+      "row": 2,
+      "terrainId": "ford",
+      "variant": 1
+    },
+    {
+      "col": 8,
+      "row": 2,
+      "terrainId": "woods",
+      "variant": 2
+    },
+    {
+      "col": 9,
+      "row": 2,
+      "terrainId": "woods",
+      "variant": 0
+    },
+    {
+      "col": 10,
+      "row": 2,
+      "terrainId": "hills",
+      "variant": 3
+    },
+    {
+      "col": 11,
+      "row": 2,
+      "terrainId": "steppe",
+      "variant": 3
+    },
+    {
+      "col": 12,
+      "row": 2,
+      "terrainId": "steppe",
+      "variant": 0
+    },
+    {
+      "col": 13,
+      "row": 2,
+      "terrainId": "steppe",
+      "variant": 1
+    },
+    {
+      "col": 14,
+      "row": 2,
+      "terrainId": "steppe",
+      "variant": 0
+    },
+    {
+      "col": 0,
+      "row": 3,
+      "terrainId": "woods",
+      "variant": 3
+    },
+    {
+      "col": 1,
+      "row": 3,
+      "terrainId": "woods",
+      "variant": 2
+    },
+    {
+      "col": 2,
+      "row": 3,
+      "terrainId": "meadow",
+      "variant": 3
+    },
+    {
+      "col": 3,
+      "row": 3,
+      "terrainId": "meadow",
+      "variant": 0
+    },
+    {
+      "col": 4,
+      "row": 3,
+      "terrainId": "meadow",
+      "variant": 1
+    },
+    {
+      "col": 5,
+      "row": 3,
+      "terrainId": "meadow",
+      "variant": 2
+    },
+    {
+      "col": 6,
+      "row": 3,
+      "terrainId": "meadow",
+      "variant": 0
+    },
+    {
+      "col": 7,
+      "row": 3,
+      "terrainId": "deep",
+      "variant": 2
+    },
+    {
+      "col": 8,
+      "row": 3,
+      "terrainId": "meadow",
+      "variant": 1
+    },
+    {
+      "col": 9,
+      "row": 3,
+      "terrainId": "meadow",
+      "variant": 2
+    },
+    {
+      "col": 10,
+      "row": 3,
+      "terrainId": "meadow",
+      "variant": 3
+    },
+    {
+      "col": 11,
+      "row": 3,
+      "terrainId": "steppe",
+      "variant": 0
+    },
+    {
+      "col": 12,
+      "row": 3,
+      "terrainId": "steppe",
+      "variant": 2
+    },
+    {
+      "col": 13,
+      "row": 3,
+      "terrainId": "steppe",
+      "variant": 0
+    },
+    {
+      "col": 14,
+      "row": 3,
+      "terrainId": "meadow",
+      "variant": 0
+    },
+    {
+      "col": 0,
+      "row": 4,
+      "terrainId": "forest",
+      "variant": 3
+    },
+    {
+      "col": 1,
+      "row": 4,
+      "terrainId": "castle",
+      "variant": 0,
+      "base": "LA",
+      "role": "wall",
+      "art": "LA_wall_0",
+      "recruit": false
+    },
+    {
+      "col": 2,
+      "row": 4,
+      "terrainId": "meadow",
+      "variant": 2
+    },
+    {
+      "col": 3,
+      "row": 4,
+      "terrainId": "village",
+      "variant": 3
+    },
+    {
+      "col": 4,
+      "row": 4,
+      "terrainId": "meadow",
+      "variant": 3
+    },
+    {
+      "col": 5,
+      "row": 4,
+      "terrainId": "meadow",
+      "variant": 1
+    },
+    {
+      "col": 6,
+      "row": 4,
+      "terrainId": "meadow",
+      "variant": 3
+    },
+    {
+      "col": 7,
+      "row": 4,
+      "terrainId": "deep",
+      "variant": 3
+    },
+    {
+      "col": 8,
+      "row": 4,
+      "terrainId": "meadow",
+      "variant": 0
+    },
+    {
+      "col": 9,
+      "row": 4,
+      "terrainId": "meadow",
+      "variant": 1
+    },
+    {
+      "col": 10,
+      "row": 4,
+      "terrainId": "meadow",
+      "variant": 0
+    },
+    {
+      "col": 11,
+      "row": 4,
+      "terrainId": "village",
+      "variant": 2
+    },
+    {
+      "col": 12,
+      "row": 4,
+      "terrainId": "meadow",
+      "variant": 2
+    },
+    {
+      "col": 13,
+      "row": 4,
+      "terrainId": "castle",
+      "variant": 0,
+      "base": "KC",
+      "role": "wall",
+      "art": "KC_wall_0",
+      "recruit": false
+    },
+    {
+      "col": 14,
+      "row": 4,
+      "terrainId": "meadow",
+      "variant": 1
+    },
+    {
+      "col": 0,
+      "row": 5,
+      "terrainId": "castle",
+      "variant": 0,
+      "base": "LA",
+      "role": "yard",
+      "art": "LA_yard_0",
+      "recruit": true
+    },
+    {
+      "col": 1,
+      "row": 5,
+      "terrainId": "castle",
+      "variant": 0,
+      "base": "LA",
+      "role": "keep",
+      "art": "LA_keep_0",
+      "recruit": false
+    },
+    {
+      "col": 2,
+      "row": 5,
+      "terrainId": "castle",
+      "variant": 0,
+      "base": "LA",
+      "role": "gate",
+      "art": "LA_gate_0",
+      "recruit": false
+    },
+    {
+      "col": 3,
+      "row": 5,
+      "terrainId": "road",
+      "variant": 0
+    },
+    {
+      "col": 4,
+      "row": 5,
+      "terrainId": "road",
+      "variant": 1
+    },
+    {
+      "col": 5,
+      "row": 5,
+      "terrainId": "road",
+      "variant": 2
+    },
+    {
+      "col": 6,
+      "row": 5,
+      "terrainId": "road",
+      "variant": 3
+    },
+    {
+      "col": 7,
+      "row": 5,
+      "terrainId": "bridge",
+      "variant": 2
+    },
+    {
+      "col": 8,
+      "row": 5,
+      "terrainId": "road",
+      "variant": 2
+    },
+    {
+      "col": 9,
+      "row": 5,
+      "terrainId": "road",
+      "variant": 3
+    },
+    {
+      "col": 10,
+      "row": 5,
+      "terrainId": "road",
+      "variant": 0
+    },
+    {
+      "col": 11,
+      "row": 5,
+      "terrainId": "road",
+      "variant": 1
+    },
+    {
+      "col": 12,
+      "row": 5,
+      "terrainId": "castle",
+      "variant": 0,
+      "base": "KC",
+      "role": "gate",
+      "art": "KC_gate_0",
+      "recruit": false
+    },
+    {
+      "col": 13,
+      "row": 5,
+      "terrainId": "castle",
+      "variant": 0,
+      "base": "KC",
+      "role": "keep",
+      "art": "KC_keep_0",
+      "recruit": false
+    },
+    {
+      "col": 14,
+      "row": 5,
+      "terrainId": "castle",
+      "variant": 0,
+      "base": "KC",
+      "role": "yard",
+      "art": "KC_yard_0",
+      "recruit": true
+    },
+    {
+      "col": 0,
+      "row": 6,
+      "terrainId": "castle",
+      "variant": 0,
+      "base": "LA",
+      "role": "yard",
+      "art": "LA_yard_1",
+      "recruit": true
+    },
+    {
+      "col": 1,
+      "row": 6,
+      "terrainId": "castle",
+      "variant": 0,
+      "base": "LA",
+      "role": "wall",
+      "art": "LA_wall_1",
+      "recruit": false
+    },
+    {
+      "col": 2,
+      "row": 6,
+      "terrainId": "castle",
+      "variant": 0,
+      "base": "LA",
+      "role": "gate",
+      "art": "LA_gate_1",
+      "recruit": false
+    },
+    {
+      "col": 3,
+      "row": 6,
+      "terrainId": "meadow",
+      "variant": 0
+    },
+    {
+      "col": 4,
+      "row": 6,
+      "terrainId": "pine",
+      "variant": 0
+    },
+    {
+      "col": 5,
+      "row": 6,
+      "terrainId": "hills",
+      "variant": 1
+    },
+    {
+      "col": 6,
+      "row": 6,
+      "terrainId": "meadow",
+      "variant": 2
+    },
+    {
+      "col": 7,
+      "row": 6,
+      "terrainId": "deep",
+      "variant": 1
+    },
+    {
+      "col": 8,
+      "row": 6,
+      "terrainId": "meadow",
+      "variant": 3
+    },
+    {
+      "col": 9,
+      "row": 6,
+      "terrainId": "hills",
+      "variant": 3
+    },
+    {
+      "col": 10,
+      "row": 6,
+      "terrainId": "pine",
+      "variant": 3
+    },
+    {
+      "col": 11,
+      "row": 6,
+      "terrainId": "meadow",
+      "variant": 3
+    },
+    {
+      "col": 12,
+      "row": 6,
+      "terrainId": "castle",
+      "variant": 0,
+      "base": "KC",
+      "role": "gate",
+      "art": "KC_gate_1",
+      "recruit": false
+    },
+    {
+      "col": 13,
+      "row": 6,
+      "terrainId": "castle",
+      "variant": 0,
+      "base": "KC",
+      "role": "wall",
+      "art": "KC_wall_1",
+      "recruit": false
+    },
+    {
+      "col": 14,
+      "row": 6,
+      "terrainId": "castle",
+      "variant": 0,
+      "base": "KC",
+      "role": "yard",
+      "art": "KC_yard_1",
+      "recruit": true
+    },
+    {
+      "col": 0,
+      "row": 7,
+      "terrainId": "steppe",
+      "variant": 1
+    },
+    {
+      "col": 1,
+      "row": 7,
+      "terrainId": "woods",
+      "variant": 1
+    },
+    {
+      "col": 2,
+      "row": 7,
+      "terrainId": "woods",
+      "variant": 3
+    },
+    {
+      "col": 3,
+      "row": 7,
+      "terrainId": "hills",
+      "variant": 0
+    },
+    {
+      "col": 4,
+      "row": 7,
+      "terrainId": "woods",
+      "variant": 1
+    },
+    {
+      "col": 5,
+      "row": 7,
+      "terrainId": "meadow",
+      "variant": 1
+    },
+    {
+      "col": 6,
+      "row": 7,
+      "terrainId": "meadow",
+      "variant": 0
+    },
+    {
+      "col": 7,
+      "row": 7,
+      "terrainId": "deep",
+      "variant": 2
+    },
+    {
+      "col": 8,
+      "row": 7,
+      "terrainId": "meadow",
+      "variant": 2
+    },
+    {
+      "col": 9,
+      "row": 7,
+      "terrainId": "meadow",
+      "variant": 1
+    },
+    {
+      "col": 10,
+      "row": 7,
+      "terrainId": "meadow",
+      "variant": 0
+    },
+    {
+      "col": 11,
+      "row": 7,
+      "terrainId": "hills",
+      "variant": 0
+    },
+    {
+      "col": 12,
+      "row": 7,
+      "terrainId": "pine",
+      "variant": 0
+    },
+    {
+      "col": 13,
+      "row": 7,
+      "terrainId": "pine",
+      "variant": 2
+    },
+    {
+      "col": 14,
+      "row": 7,
+      "terrainId": "steppe",
+      "variant": 1
+    },
+    {
+      "col": 0,
+      "row": 8,
+      "terrainId": "steppe",
+      "variant": 3
+    },
+    {
+      "col": 1,
+      "row": 8,
+      "terrainId": "steppe",
+      "variant": 0
+    },
+    {
+      "col": 2,
+      "row": 8,
+      "terrainId": "woods",
+      "variant": 0
+    },
+    {
+      "col": 3,
+      "row": 8,
+      "terrainId": "woods",
+      "variant": 2
+    },
+    {
+      "col": 4,
+      "row": 8,
+      "terrainId": "meadow",
+      "variant": 2
+    },
+    {
+      "col": 5,
+      "row": 8,
+      "terrainId": "village",
+      "variant": 1
+    },
+    {
+      "col": 6,
+      "row": 8,
+      "terrainId": "shallow",
+      "variant": 2
+    },
+    {
+      "col": 7,
+      "row": 8,
+      "terrainId": "shallow",
+      "variant": 3
+    },
+    {
+      "col": 8,
+      "row": 8,
+      "terrainId": "village",
+      "variant": 0
+    },
+    {
+      "col": 9,
+      "row": 8,
+      "terrainId": "meadow",
+      "variant": 3
+    },
+    {
+      "col": 10,
+      "row": 8,
+      "terrainId": "meadow",
+      "variant": 2
+    },
+    {
+      "col": 11,
+      "row": 8,
+      "terrainId": "pine",
+      "variant": 1
+    },
+    {
+      "col": 12,
+      "row": 8,
+      "terrainId": "pine",
+      "variant": 3
+    },
+    {
+      "col": 13,
+      "row": 8,
+      "terrainId": "forest",
+      "variant": 0
+    },
+    {
+      "col": 14,
+      "row": 8,
+      "terrainId": "forest",
+      "variant": 2
+    },
+    {
+      "col": 0,
+      "row": 9,
+      "terrainId": "steppe",
+      "variant": 2
+    },
+    {
+      "col": 1,
+      "row": 9,
+      "terrainId": "steppe",
+      "variant": 1
+    },
+    {
+      "col": 2,
+      "row": 9,
+      "terrainId": "meadow",
+      "variant": 1
+    },
+    {
+      "col": 3,
+      "row": 9,
+      "terrainId": "meadow",
+      "variant": 3
+    },
+    {
+      "col": 4,
+      "row": 9,
+      "terrainId": "meadow",
+      "variant": 0
+    },
+    {
+      "col": 5,
+      "row": 9,
+      "terrainId": "swamp",
+      "variant": 2
+    },
+    {
+      "col": 6,
+      "row": 9,
+      "terrainId": "swamp",
+      "variant": 3
+    },
+    {
+      "col": 7,
+      "row": 9,
+      "terrainId": "shallow",
+      "variant": 1
+    },
+    {
+      "col": 8,
+      "row": 9,
+      "terrainId": "swamp",
+      "variant": 0
+    },
+    {
+      "col": 9,
+      "row": 9,
+      "terrainId": "swamp",
+      "variant": 1
+    },
+    {
+      "col": 10,
+      "row": 9,
+      "terrainId": "meadow",
+      "variant": 1
+    },
+    {
+      "col": 11,
+      "row": 9,
+      "terrainId": "meadow",
+      "variant": 0
+    },
+    {
+      "col": 12,
+      "row": 9,
+      "terrainId": "pine",
+      "variant": 0
+    },
+    {
+      "col": 13,
+      "row": 9,
+      "terrainId": "forest",
+      "variant": 1
+    },
+    {
+      "col": 14,
+      "row": 9,
+      "terrainId": "forest",
+      "variant": 3
+    },
+    {
+      "col": 0,
+      "row": 10,
+      "terrainId": "steppe",
+      "variant": 0
+    },
+    {
+      "col": 1,
+      "row": 10,
+      "terrainId": "meadow",
+      "variant": 2
+    },
+    {
+      "col": 2,
+      "row": 10,
+      "terrainId": "meadow",
+      "variant": 0
+    },
+    {
+      "col": 3,
+      "row": 10,
+      "terrainId": "meadow",
+      "variant": 1
+    },
+    {
+      "col": 4,
+      "row": 10,
+      "terrainId": "swamp",
+      "variant": 1
+    },
+    {
+      "col": 5,
+      "row": 10,
+      "terrainId": "swamp",
+      "variant": 0
+    },
+    {
+      "col": 6,
+      "row": 10,
+      "terrainId": "swamp",
+      "variant": 1
+    },
+    {
+      "col": 7,
+      "row": 10,
+      "terrainId": "deep",
+      "variant": 3
+    },
+    {
+      "col": 8,
+      "row": 10,
+      "terrainId": "swamp",
+      "variant": 3
+    },
+    {
+      "col": 9,
+      "row": 10,
+      "terrainId": "swamp",
+      "variant": 2
+    },
+    {
+      "col": 10,
+      "row": 10,
+      "terrainId": "meadow",
+      "variant": 3
+    },
+    {
+      "col": 11,
+      "row": 10,
+      "terrainId": "meadow",
+      "variant": 2
+    },
+    {
+      "col": 12,
+      "row": 10,
+      "terrainId": "meadow",
+      "variant": 1
+    },
+    {
+      "col": 13,
+      "row": 10,
+      "terrainId": "pine",
+      "variant": 2
+    },
+    {
+      "col": 14,
+      "row": 10,
+      "terrainId": "pine",
+      "variant": 1
+    }
+  ],
+  "commanders": {
+    "LA": [
+      1,
+      5
+    ],
+    "KC": [
+      13,
+      5
+    ]
+  },
+  "prototypes": [
+    {
+      "id": "sudicky",
+      "faction": "SF",
+      "name": "Sudičky",
+      "profile": "L",
+      "hp": 24,
+      "movement": 5,
+      "cost": 18,
+      "ability": "nit",
+      "range": 2,
+      "bonusEvasionPoints": 10,
+      "cap": 70,
+      "attack": null
+    }
+  ]
+}

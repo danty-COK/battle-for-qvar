@@ -1,0 +1,708 @@
+{
+  "source": "Qvar v6 HD (128 px), zmenšeno 0.75",
+  "hex": {
+    "orientation": "flat-top",
+    "canvas": [
+      96,
+      96
+    ],
+    "visibleHex": [
+      96,
+      87
+    ],
+    "colStep": 72,
+    "rowStep": 84,
+    "oddColumnOffsetY": 42,
+    "layout": "odd-q",
+    "pixelsPerUnit": 64,
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "note": "hex přesahuje o 3 px svisle, sousední hexy se překrývají stejně jako v originálu"
+  },
+  "terrains": {
+    "bridge": [
+      "hex_bridge_0.png",
+      "hex_bridge_1.png",
+      "hex_bridge_2.png",
+      "hex_bridge_3.png"
+    ],
+    "castle": [
+      "hex_castle_0.png",
+      "hex_castle_1.png",
+      "hex_castle_2.png",
+      "hex_castle_3.png"
+    ],
+    "cave": [
+      "hex_cave_0.png",
+      "hex_cave_1.png",
+      "hex_cave_2.png",
+      "hex_cave_3.png"
+    ],
+    "deep": [
+      "hex_deep_0.png",
+      "hex_deep_1.png",
+      "hex_deep_2.png",
+      "hex_deep_3.png"
+    ],
+    "ford": [
+      "hex_ford_0.png",
+      "hex_ford_1.png",
+      "hex_ford_2.png",
+      "hex_ford_3.png"
+    ],
+    "forest": [
+      "hex_forest_0.png",
+      "hex_forest_1.png",
+      "hex_forest_2.png",
+      "hex_forest_3.png"
+    ],
+    "hills": [
+      "hex_hills_0.png",
+      "hex_hills_1.png",
+      "hex_hills_2.png",
+      "hex_hills_3.png"
+    ],
+    "meadow": [
+      "hex_meadow_0.png",
+      "hex_meadow_1.png",
+      "hex_meadow_2.png",
+      "hex_meadow_3.png"
+    ],
+    "mountains": [
+      "hex_mountains_0.png",
+      "hex_mountains_1.png",
+      "hex_mountains_2.png",
+      "hex_mountains_3.png"
+    ],
+    "pine": [
+      "hex_pine_0.png",
+      "hex_pine_1.png",
+      "hex_pine_2.png",
+      "hex_pine_3.png"
+    ],
+    "road": [
+      "hex_road_0.png",
+      "hex_road_1.png",
+      "hex_road_2.png",
+      "hex_road_3.png"
+    ],
+    "ruins": [
+      "hex_ruins_0.png",
+      "hex_ruins_1.png",
+      "hex_ruins_2.png",
+      "hex_ruins_3.png"
+    ],
+    "shallow": [
+      "hex_shallow_0.png",
+      "hex_shallow_1.png",
+      "hex_shallow_2.png",
+      "hex_shallow_3.png"
+    ],
+    "steppe": [
+      "hex_steppe_0.png",
+      "hex_steppe_1.png",
+      "hex_steppe_2.png",
+      "hex_steppe_3.png"
+    ],
+    "swamp": [
+      "hex_swamp_0.png",
+      "hex_swamp_1.png",
+      "hex_swamp_2.png",
+      "hex_swamp_3.png"
+    ],
+    "village": [
+      "hex_village_0.png",
+      "hex_village_1.png",
+      "hex_village_2.png",
+      "hex_village_3.png"
+    ],
+    "woods": [
+      "hex_woods_0.png",
+      "hex_woods_1.png",
+      "hex_woods_2.png",
+      "hex_woods_3.png"
+    ]
+  },
+  "bases": {
+    "KC_gate": [
+      "hex_KC_gate_0.png",
+      "hex_KC_gate_1.png"
+    ],
+    "KC_keep": [
+      "hex_KC_keep_0.png",
+      "hex_KC_keep_1.png"
+    ],
+    "KC_wall": [
+      "hex_KC_wall_0.png",
+      "hex_KC_wall_1.png"
+    ],
+    "KC_yard": [
+      "hex_KC_yard_0.png",
+      "hex_KC_yard_1.png"
+    ],
+    "LA_gate": [
+      "hex_LA_gate_0.png",
+      "hex_LA_gate_1.png"
+    ],
+    "LA_keep": [
+      "hex_LA_keep_0.png",
+      "hex_LA_keep_1.png"
+    ],
+    "LA_wall": [
+      "hex_LA_wall_0.png",
+      "hex_LA_wall_1.png"
+    ],
+    "LA_yard": [
+      "hex_LA_yard_0.png",
+      "hex_LA_yard_1.png"
+    ],
+    "OZ_gate": [
+      "hex_OZ_gate_0.png",
+      "hex_OZ_gate_1.png"
+    ],
+    "OZ_keep": [
+      "hex_OZ_keep_0.png",
+      "hex_OZ_keep_1.png"
+    ],
+    "OZ_wall": [
+      "hex_OZ_wall_0.png",
+      "hex_OZ_wall_1.png"
+    ],
+    "OZ_yard": [
+      "hex_OZ_yard_0.png",
+      "hex_OZ_yard_1.png"
+    ],
+    "SF_gate": [
+      "hex_SF_gate_0.png",
+      "hex_SF_gate_1.png"
+    ],
+    "SF_keep": [
+      "hex_SF_keep_0.png",
+      "hex_SF_keep_1.png"
+    ],
+    "SF_wall": [
+      "hex_SF_wall_0.png",
+      "hex_SF_wall_1.png"
+    ],
+    "SF_yard": [
+      "hex_SF_yard_0.png",
+      "hex_SF_yard_1.png"
+    ]
+  },
+  "oldIdToNew": {
+    "trava": "meadow",
+    "les": "forest",
+    "kopce": "hills",
+    "hory": "mountains",
+    "voda": "shallow",
+    "vesnice": "village",
+    "hrad": "castle"
+  },
+  "terrainRules": [
+    {
+      "id": "meadow",
+      "name": "Louka",
+      "profiles": {
+        "P": [
+          1,
+          40
+        ],
+        "J": [
+          1,
+          40
+        ],
+        "L": [
+          1,
+          40
+        ],
+        "F": [
+          1,
+          40
+        ],
+        "O": [
+          1,
+          30
+        ]
+      },
+      "vision": 0,
+      "heal": 0,
+      "gold": 0,
+      "conceal": false,
+      "recruit": false
+    },
+    {
+      "id": "steppe",
+      "name": "Step",
+      "profiles": {
+        "P": [
+          1,
+          30
+        ],
+        "J": [
+          1,
+          40
+        ],
+        "L": [
+          1,
+          40
+        ],
+        "F": [
+          1,
+          40
+        ],
+        "O": [
+          1,
+          30
+        ]
+      },
+      "vision": 0,
+      "heal": 0,
+      "gold": 0,
+      "conceal": false,
+      "recruit": false
+    },
+    {
+      "id": "woods",
+      "name": "Listnatý les",
+      "profiles": {
+        "P": [
+          2,
+          50
+        ],
+        "J": [
+          3,
+          30
+        ],
+        "L": [
+          1,
+          60
+        ],
+        "F": [
+          1,
+          40
+        ],
+        "O": [
+          2,
+          40
+        ]
+      },
+      "vision": 0,
+      "heal": 0,
+      "gold": 0,
+      "conceal": false,
+      "recruit": false
+    },
+    {
+      "id": "forest",
+      "name": "Hluboký les",
+      "profiles": {
+        "P": [
+          3,
+          60
+        ],
+        "J": [
+          4,
+          20
+        ],
+        "L": [
+          1,
+          70
+        ],
+        "F": [
+          1,
+          30
+        ],
+        "O": [
+          3,
+          40
+        ]
+      },
+      "vision": -1,
+      "heal": 0,
+      "gold": 0,
+      "conceal": true,
+      "recruit": false
+    },
+    {
+      "id": "hills",
+      "name": "Kopce",
+      "profiles": {
+        "P": [
+          2,
+          60
+        ],
+        "J": [
+          2,
+          40
+        ],
+        "L": [
+          1,
+          60
+        ],
+        "F": [
+          1,
+          40
+        ],
+        "O": [
+          1,
+          40
+        ]
+      },
+      "vision": 1,
+      "heal": 0,
+      "gold": 0,
+      "conceal": false,
+      "recruit": false
+    },
+    {
+      "id": "mountains",
+      "name": "Hory",
+      "profiles": {
+        "P": [
+          3,
+          60
+        ],
+        "J": null,
+        "L": [
+          2,
+          70
+        ],
+        "F": [
+          1,
+          40
+        ],
+        "O": [
+          2,
+          50
+        ]
+      },
+      "vision": 2,
+      "heal": 0,
+      "gold": 0,
+      "conceal": false,
+      "recruit": false
+    },
+    {
+      "id": "swamp",
+      "name": "Bažina",
+      "profiles": {
+        "P": [
+          3,
+          30
+        ],
+        "J": null,
+        "L": [
+          2,
+          50
+        ],
+        "F": [
+          1,
+          40
+        ],
+        "O": [
+          2,
+          40
+        ]
+      },
+      "vision": 0,
+      "heal": 0,
+      "gold": 0,
+      "conceal": false,
+      "recruit": false
+    },
+    {
+      "id": "shallow",
+      "name": "Mělká řeka",
+      "profiles": {
+        "P": [
+          3,
+          20
+        ],
+        "J": [
+          3,
+          20
+        ],
+        "L": [
+          2,
+          30
+        ],
+        "F": [
+          1,
+          40
+        ],
+        "O": [
+          2,
+          40
+        ]
+      },
+      "vision": 0,
+      "heal": 0,
+      "gold": 0,
+      "conceal": false,
+      "recruit": false
+    },
+    {
+      "id": "deep",
+      "name": "Hluboká řeka",
+      "profiles": {
+        "P": null,
+        "J": null,
+        "L": null,
+        "F": [
+          1,
+          40
+        ],
+        "O": null
+      },
+      "vision": 0,
+      "heal": 0,
+      "gold": 0,
+      "conceal": false,
+      "recruit": false
+    },
+    {
+      "id": "ford",
+      "name": "Brod",
+      "profiles": {
+        "P": [
+          2,
+          30
+        ],
+        "J": [
+          2,
+          30
+        ],
+        "L": [
+          1,
+          40
+        ],
+        "F": [
+          1,
+          40
+        ],
+        "O": [
+          1,
+          40
+        ]
+      },
+      "vision": 0,
+      "heal": 0,
+      "gold": 0,
+      "conceal": false,
+      "recruit": false
+    },
+    {
+      "id": "road",
+      "name": "Cesta",
+      "profiles": {
+        "P": [
+          1,
+          30
+        ],
+        "J": [
+          1,
+          40
+        ],
+        "L": [
+          1,
+          40
+        ],
+        "F": [
+          1,
+          40
+        ],
+        "O": [
+          1,
+          30
+        ]
+      },
+      "vision": 0,
+      "heal": 0,
+      "gold": 0,
+      "conceal": false,
+      "recruit": false
+    },
+    {
+      "id": "bridge",
+      "name": "Most",
+      "profiles": {
+        "P": [
+          1,
+          30
+        ],
+        "J": [
+          1,
+          30
+        ],
+        "L": [
+          1,
+          40
+        ],
+        "F": [
+          1,
+          40
+        ],
+        "O": [
+          2,
+          20
+        ]
+      },
+      "vision": 0,
+      "heal": 0,
+      "gold": 0,
+      "conceal": false,
+      "recruit": false
+    },
+    {
+      "id": "village",
+      "name": "Vesnice",
+      "profiles": {
+        "P": [
+          1,
+          60
+        ],
+        "J": [
+          2,
+          40
+        ],
+        "L": [
+          1,
+          60
+        ],
+        "F": [
+          1,
+          40
+        ],
+        "O": [
+          2,
+          40
+        ]
+      },
+      "vision": 0,
+      "heal": 8,
+      "gold": 2,
+      "conceal": false,
+      "recruit": false
+    },
+    {
+      "id": "castle",
+      "name": "Hrad",
+      "profiles": {
+        "P": [
+          1,
+          70
+        ],
+        "J": [
+          2,
+          50
+        ],
+        "L": [
+          1,
+          60
+        ],
+        "F": [
+          1,
+          40
+        ],
+        "O": [
+          2,
+          40
+        ]
+      },
+      "vision": 0,
+      "heal": 0,
+      "gold": 0,
+      "conceal": false,
+      "recruit": true
+    },
+    {
+      "id": "ruins",
+      "name": "Ruiny",
+      "profiles": {
+        "P": [
+          2,
+          60
+        ],
+        "J": [
+          3,
+          30
+        ],
+        "L": [
+          1,
+          70
+        ],
+        "F": [
+          1,
+          40
+        ],
+        "O": [
+          2,
+          40
+        ]
+      },
+      "vision": 0,
+      "heal": 0,
+      "gold": 0,
+      "conceal": true,
+      "recruit": false
+    },
+    {
+      "id": "cave",
+      "name": "Jeskyně",
+      "profiles": {
+        "P": [
+          2,
+          50
+        ],
+        "J": null,
+        "L": [
+          1,
+          60
+        ],
+        "F": null,
+        "O": [
+          1,
+          50
+        ]
+      },
+      "vision": -1,
+      "heal": 0,
+      "gold": 0,
+      "conceal": false,
+      "recruit": false
+    },
+    {
+      "id": "pine",
+      "name": "Jehličnatý les",
+      "profiles": {
+        "P": [
+          2,
+          60
+        ],
+        "J": [
+          4,
+          20
+        ],
+        "L": [
+          1,
+          60
+        ],
+        "F": [
+          1,
+          40
+        ],
+        "O": [
+          2,
+          40
+        ]
+      },
+      "vision": -1,
+      "heal": 0,
+      "gold": 0,
+      "conceal": false,
+      "recruit": false
+    }
+  ]
+}

@@ -28,7 +28,8 @@ Kliknutím na nepřítele (červeně zvýrazněný) se otevře okno útoku s vol
 
 ## Co prototyp umí
 
-- Hexová mapa 16×12 (flat-top, odd-q), terény s cenou pohybu a obranou podle typu jednotky
+- Dvě mapy: **Černá voda** (z qvar.json balíčku Qvar-v6, řeka s brodem, mostem a mělčinou, základny LA a KC) a **Zkušební údolí** 16×12
+- 17 terénů z katalogu Qvar-v6 (louka, step, cesta, listnatý / jehličnatý / hluboký les, kopce, hory, bažina, mělká a hluboká řeka, brod, most, vesnice, hrad, ruiny, jeskyně) s cenou pohybu a obranou pro každý typ pohybu
 - 4 frakce s vlastním vůdcem a 3 typy rekrutů: Lesní aliance, Královská čistka, Odboj zvířat, Entity folkloru. Frakci pro sebe i pro AI vybíráš v úvodní nabídce
 - Najímání: vůdce stojící v pevnosti najímá na volná pole hradu (panel vpravo nahoře), AI najímá taky
 - Schopnosti: vůdcovství, regenerace, uhýbání zónám kontroly; zvláštnosti zbraní: rozběh, první úder, přesnost
@@ -46,7 +47,8 @@ Assets/
   Scripts/Core/     pravidla hry bez závislosti na Unity (mapa, jednotky, souboj, AI)
   Scripts/Game/     Unity vrstva: vykreslení, animace, vstup, rozhraní
   Scripts/Editor/   automatické nastavení importu pixel artu
-  Resources/Art/    grafika z vizuálního vlákna (terény, overlaye, jednotky + JSON metadata)
+  Resources/Art/    grafika (Terrain_v6 dílky a budovy základen, overlaye, jednotky + JSON metadata)
+  Resources/Data/   mapy ve formátu qvar.json (cerna_voda.json)
 Tests/AiSelfPlay.cs konzolový test jádra: AI hraje samo proti sobě za všechny dvojice frakcí
 ```
 

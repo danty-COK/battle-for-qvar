@@ -1,0 +1,37 @@
+{
+  "unit": "stopar",
+  "name": "Stopar",
+  "faction": "les",
+  "leader": false,
+  "frameWidth": 80,
+  "frameHeight": 80,
+  "pixelsPerUnit": 64,
+  "pivot": [
+    0.5,
+    0.0625
+  ],
+  "facing": "right",
+  "source": "Qvar-Units v6, statický postoj; animace jsou dočasné (posun a náklon), dokud nebudou nakreslené",
+  "animations": {
+    "idle": {
+      "file": "stopar_idle.png",
+      "frames": 4,
+      "fps": 4,
+      "loop": true
+    },
+    "attack": {
+      "file": "stopar_attack.png",
+      "frames": 6,
+      "fps": 12,
+      "loop": false,
+      "hitFrame": 3
+    }
+  },
+  "directions": {
+    "S": "stopar_S.png",
+    "J": "stopar_J.png",
+    "Z": "stopar_Z.png",
+    "V": "stopar_V.png",
+    "note": "S=sever/záda, J=jih/tvář, Z=západ, V=východ"
+  }
+}

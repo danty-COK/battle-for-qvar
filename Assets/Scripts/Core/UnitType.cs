@@ -135,8 +135,38 @@ namespace Qvar.Core
         {
             // ---------------------------------------------------- Lesní aliance
             AddFaction("les", "Lesní aliance",
-                "Banditi, pytláci a vyvrhelové z hvozdů. Levní, rychlí a početní.",
-                "nacelnik", new[] { "lapka", "pytlak", "vyvrhel" }, new[] { "lapka", "lapka", "pytlak", "vyvrhel" });
+                "Banditi, pytláci a vyvrhelové z hvozdů. Levní, rychlí a početní. Velí Dara.",
+                "dara", new[] { "stopar", "lucistnik", "sekernik", "lapka", "vyvrhel" },
+                new[] { "stopar", "lucistnik", "sekernik", "lapka" });
+            // jednotky z Qvar-Units v6 (Zadani.md, kap. 5); schopnosti maskování a bonus proti štítonoši zatím nejsou
+            Add(new UnitType
+            {
+                Id = "dara", Name = "Dara", FactionId = "les", Level = 2, Cost = 36, MaxHp = 38, Moves = 5, MaxXp = 80,
+                MoveType = MoveType.Light, Abilities = Ability.Leadership,
+                Attacks = { new AttackDef("šavle", 7, 3, M, Bl) },
+                Resistances = { [Bl] = 10, [Pi] = 0, [Im] = 0 }
+            });
+            Add(new UnitType
+            {
+                Id = "stopar", Name = "Stopař", FactionId = "les", Level = 1, Cost = 12, MaxHp = 22, Moves = 7, MaxXp = 32,
+                MoveType = MoveType.Light, Abilities = Ability.Skirmisher,
+                Attacks = { new AttackDef("nůž", 5, 3, M, Bl) },
+                Resistances = { [Bl] = -10, [Pi] = 0, [Im] = -10 }
+            });
+            Add(new UnitType
+            {
+                Id = "lucistnik", Name = "Lučištník", FactionId = "les", Level = 1, Cost = 15, MaxHp = 24, Moves = 5, MaxXp = 36,
+                MoveType = MoveType.Light,
+                Attacks = { new AttackDef("nůž", 3, 2, M, Bl), new AttackDef("luk", 6, 3, R, Pi) },
+                Resistances = { [Bl] = 0, [Pi] = -10, [Im] = -10 }
+            });
+            Add(new UnitType
+            {
+                Id = "sekernik", Name = "Sekerník", FactionId = "les", Level = 1, Cost = 16, MaxHp = 36, Moves = 5, MaxXp = 40,
+                MoveType = MoveType.Foot,
+                Attacks = { new AttackDef("sekera", 10, 2, M, Bl) },
+                Resistances = { [Bl] = 0, [Pi] = -10, [Im] = 0 }
+            });
             Add(new UnitType
             {
                 Id = "nacelnik", Name = "Náčelník lapků", FactionId = "les", Level = 2, Cost = 36, MaxHp = 50, Moves = 6, MaxXp = 80,
@@ -168,8 +198,38 @@ namespace Qvar.Core
 
             // ---------------------------------------------------- Královská čistka
             AddFaction("koruna", "Královská čistka",
-                "Korunní hrdlořezové v rezavé zbroji. Odolní a silní, ale pomalí a drazí.",
-                "kapitan", new[] { "pikenyr", "kusisnik", "rytir" }, new[] { "pikenyr", "pikenyr", "kusisnik", "rytir" });
+                "Korunní hrdlořezové v rezavé zbroji. Odolní a silní, ale pomalí a drazí. Velí hejtman Vran.",
+                "vran", new[] { "stitonos", "kusnik", "jezdec", "pikenyr" },
+                new[] { "stitonos", "jezdec", "kusnik", "stitonos" });
+            // jednotky z Qvar-Units v6 (Zadani.md, kap. 5); štítová ochrana a střelba po přesunu zatím nejsou
+            Add(new UnitType
+            {
+                Id = "vran", Name = "Hejtman Vran", FactionId = "koruna", Level = 2, Cost = 40, MaxHp = 44, Moves = 5, MaxXp = 80,
+                MoveType = MoveType.Foot, Abilities = Ability.Leadership,
+                Attacks = { new AttackDef("meč", 8, 3, M, Bl) },
+                Resistances = { [Bl] = 20, [Pi] = 20, [Im] = 10 }
+            });
+            Add(new UnitType
+            {
+                Id = "stitonos", Name = "Štítonoš", FactionId = "koruna", Level = 1, Cost = 14, MaxHp = 38, Moves = 4, MaxXp = 40,
+                MoveType = MoveType.Foot,
+                Attacks = { new AttackDef("kopí", 6, 3, M, Pi, WeaponSpecial.FirstStrike) },
+                Resistances = { [Bl] = 20, [Pi] = 30, [Im] = 0 }
+            });
+            Add(new UnitType
+            {
+                Id = "kusnik", Name = "Kušník", FactionId = "koruna", Level = 1, Cost = 15, MaxHp = 26, Moves = 4, MaxXp = 36,
+                MoveType = MoveType.Foot,
+                Attacks = { new AttackDef("dýka", 3, 2, M, Bl), new AttackDef("kuše", 10, 2, R, Pi) },
+                Resistances = { [Bl] = 10, [Pi] = 0, [Im] = 0 }
+            });
+            Add(new UnitType
+            {
+                Id = "jezdec", Name = "Jezdec", FactionId = "koruna", Level = 1, Cost = 19, MaxHp = 32, Moves = 8, MaxXp = 40,
+                MoveType = MoveType.Mounted,
+                Attacks = { new AttackDef("kopí", 9, 2, M, Pi, WeaponSpecial.Charge) },
+                Resistances = { [Bl] = 20, [Pi] = -20, [Im] = 20 }
+            });
             Add(new UnitType
             {
                 Id = "kapitan", Name = "Kapitán čistky", FactionId = "koruna", Level = 2, Cost = 40, MaxHp = 52, Moves = 5, MaxXp = 80,

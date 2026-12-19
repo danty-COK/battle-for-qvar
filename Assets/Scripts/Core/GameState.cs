@@ -34,6 +34,7 @@ namespace Qvar.Core
         public readonly List<Unit> Units = new List<Unit>();
         public readonly Random Rng;
 
+        public string ScenarioName = "";
         public int Turn { get; private set; } = 1;
         public int CurrentSide { get; private set; }
         public GameOutcome Outcome { get; private set; } = GameOutcome.InProgress;
@@ -128,6 +129,8 @@ namespace Qvar.Core
             var area = new List<HexCoord>();
             var leader = Leader(side);
             if (leader == null || Map[leader.Position] != Terrain.Keep) return area;
+            // na Černé vodě patří každá základna jen k sobě: pole jiné základny (jiný prefix art) nepřidávej
+            string baseId = BaseOf(leader.Position);
             var open = new Queue<HexCoord>();
             open.Enqueue(leader.Position);
             area.Add(leader.Position);
@@ -138,7 +141,7 @@ namespace Qvar.Core
                 {
                     if (!Map.InBounds(n) || area.Contains(n)) continue;
                     var t = Map[n];
-                    if (t != Terrain.Castle && t != Terrain.Keep) continue;
+                    if (!TerrainRules.IsCastle(t) || BaseOf(n) != baseId) continue;
                     area.Add(n);
                     open.Enqueue(n);
                 }
@@ -146,8 +149,15 @@ namespace Qvar.Core
             return area;
         }
 
+        private string BaseOf(HexCoord h)
+        {
+            var art = Map.Art(h);
+            int i = art?.IndexOf('_') ?? -1;
+            return i > 0 ? art.Substring(0, i) : null;
+        }
+
         public List<HexCoord> FreeRecruitHexes(int side) =>
-            CastleArea(side).Where(h => UnitAt(h) == null).ToList();
+            CastleArea(side).Where(h => UnitAt(h) == null && Map[h] != Terrain.Keep && Map.AllowsRecruit(h)).ToList();
 
         public bool CanRecruit(int side, string typeId)
         {

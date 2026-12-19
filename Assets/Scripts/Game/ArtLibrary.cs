@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Qvar.Core;
 using Terrain = Qvar.Core.Terrain;
 using UnityEngine;
@@ -73,40 +74,60 @@ namespace Qvar.Game
 
         // ------------------------------------------------------------------ terén
 
-        public static Sprite TerrainSprite(Terrain t, HexCoord h, out Color tint)
+        private static readonly Dictionary<Terrain, string> TerrainKeys = new Dictionary<Terrain, string>();
+
+        /// <summary>
+        /// Dílek terénu z Terrain_v6 (hex_&lt;id&gt;_&lt;0-3&gt;.png, 96×96, rozteč 72/84).
+        /// Má-li pole vlastní kresbu (budova základny, např. LA_keep_0), použije se ta.
+        /// </summary>
+        public static Sprite TerrainSprite(GameMap map, HexCoord h, out Color tint)
         {
             tint = Color.white;
-            string key;
-            switch (t)
+            var t = map[h];
+            string art = map.Art(h);
+            if (!string.IsNullOrEmpty(art))
             {
-                case Terrain.Grass: key = "trava"; break;
-                case Terrain.Road: key = "trava"; tint = new Color(0.95f, 0.85f, 0.7f); break;
-                case Terrain.Forest: key = "les"; break;
-                case Terrain.Hills: key = "kopce"; break;
-                case Terrain.Mountains: key = "hory"; break;
-                case Terrain.Swamp: key = "voda"; tint = new Color(0.65f, 0.8f, 0.55f); break;
-                case Terrain.ShallowWater: key = "voda"; break;
-                case Terrain.DeepWater: key = "voda"; tint = new Color(0.55f, 0.6f, 0.85f); break;
-                case Terrain.Village: key = "vesnice"; break;
-                case Terrain.Castle: key = "hrad"; break;
-                case Terrain.Keep: key = "hrad"; tint = new Color(0.85f, 0.8f, 0.75f); break;
-                default: key = "trava"; break;
+                var special = LoadTerrainFile("hex_" + art);
+                if (special != null) return special;
             }
+
+            if (!TerrainKeys.TryGetValue(t, out var key))
+            {
+                key = TerrainRules.ById.FirstOrDefault(kv => kv.Value == t).Key ?? "meadow";
+                if (t == Terrain.Keep) key = "castle";
+                TerrainKeys[t] = key;
+            }
+            if (t == Terrain.Keep) tint = new Color(0.85f, 0.8f, 0.75f);
+            // samostatné dílky "deep" jsou ve zdroji v6 skoro černé (řeku kreslí až ground.cjs jako souvislou vrstvu),
+            // proto zatím ztmavená mělká řeka
+            if (t == Terrain.Deep) { key = "shallow"; tint = new Color(0.5f, 0.62f, 0.85f); }
 
             if (!TerrainCache.TryGetValue(key, out var variants))
             {
                 var list = new List<Sprite>();
-                for (int i = 1; i <= 3; i++)
+                for (int i = 0; i <= 3; i++)
                 {
-                    var tex = Resources.Load<Texture2D>($"{Root}Terrain/hex_{key}_{i}");
-                    if (tex != null) list.Add(MakeSprite(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f)));
+                    var s = LoadTerrainFile($"hex_{key}_{i}");
+                    if (s != null) list.Add(s);
                 }
                 if (list.Count == 0) list.Add(Placeholders.Hex(t));
                 variants = list.ToArray();
                 TerrainCache[key] = variants;
             }
-            int idx = Mathf.Abs(h.Col * 7 + h.Row * 13) % variants.Length; // deterministicky podle pozice
+            int v = map.Variant(h);
+            int idx = v >= 0 ? v % variants.Length : Mathf.Abs(h.Col * 7 + h.Row * 13) % variants.Length;
             return variants[idx];
+        }
+
+        private static readonly Dictionary<string, Sprite> FileCache = new Dictionary<string, Sprite>();
+
+        private static Sprite LoadTerrainFile(string name)
+        {
+            if (FileCache.TryGetValue(name, out var s)) return s;
+            var tex = Resources.Load<Texture2D>($"{Root}Terrain_v6/{name}");
+            s = tex != null ? MakeSprite(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f)) : null;
+            FileCache[name] = s;
+            return s;
         }
 
         /// <summary>Overlay: grid, select, move, attack, fog.</summary>

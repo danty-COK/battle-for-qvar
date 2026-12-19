@@ -27,16 +27,22 @@ namespace Qvar.Game
         {
             switch (t)
             {
-                case Terrain.Forest: return new Color32(38, 52, 34, 255);
+                case Terrain.Woods: return new Color32(46, 60, 36, 255);
+                case Terrain.Pine: return new Color32(30, 46, 36, 255);
+                case Terrain.Forest: return new Color32(24, 36, 26, 255);
                 case Terrain.Hills: return new Color32(78, 68, 48, 255);
                 case Terrain.Mountains: return new Color32(70, 68, 72, 255);
                 case Terrain.Swamp: return new Color32(44, 56, 40, 255);
-                case Terrain.ShallowWater: return new Color32(34, 52, 66, 255);
-                case Terrain.DeepWater: return new Color32(20, 30, 48, 255);
+                case Terrain.Shallow: case Terrain.Ford: return new Color32(34, 52, 66, 255);
+                case Terrain.Deep: return new Color32(20, 30, 48, 255);
+                case Terrain.Bridge: return new Color32(84, 64, 44, 255);
                 case Terrain.Village: return new Color32(90, 66, 44, 255);
                 case Terrain.Castle: return new Color32(74, 70, 66, 255);
                 case Terrain.Keep: return new Color32(58, 54, 52, 255);
+                case Terrain.Ruins: return new Color32(66, 66, 60, 255);
+                case Terrain.Cave: return new Color32(30, 26, 26, 255);
                 case Terrain.Road: return new Color32(92, 78, 56, 255);
+                case Terrain.Steppe: return new Color32(110, 92, 52, 255);
                 default: return new Color32(58, 70, 42, 255);
             }
         }

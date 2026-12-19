@@ -47,6 +47,19 @@ namespace Qvar.Game
         // výběr frakcí v úvodní nabídce
         private int _playerFactionIdx = 1;
         private int _aiFactionIdx = 0;
+        private int _scenarioIdx = 0;
+        private static readonly string[] ScenarioNames = { "Černá voda", "Zkušební údolí" };
+
+        private ScenarioDef BuildScenario()
+        {
+            if (_scenarioIdx == 0)
+            {
+                var json = Resources.Load<TextAsset>("Data/cerna_voda");
+                if (json != null) return Scenarios.BlackWater(json.text);
+                Debug.LogWarning("Chybí Resources/Data/cerna_voda.json, hraju Zkušební údolí.");
+            }
+            return Scenarios.Valley();
+        }
         private bool _inMenu = true;
 
         private Color SideColor(int side)
@@ -118,7 +131,7 @@ namespace Qvar.Game
         {
             int seed = Seed != 0 ? Seed : Random.Range(1, int.MaxValue);
             var factions = UnitDatabase.Factions;
-            _state = PrototypeScenario.Create(seed, factions[_playerFactionIdx].Id, factions[_aiFactionIdx].Id);
+            _state = PrototypeScenario.Create(seed, factions[_playerFactionIdx].Id, factions[_aiFactionIdx].Id, BuildScenario());
             _inMenu = false;
             _state.Log += AddLog;
             _ai = new SimpleAI(_state, 1);
@@ -145,7 +158,7 @@ namespace Qvar.Game
                 go.transform.SetParent(_mapRoot, false);
                 go.transform.position = HexLayout.HexToWorld(h);
                 var sr = go.AddComponent<SpriteRenderer>();
-                sr.sprite = ArtLibrary.TerrainSprite(_state.Map[h], h, out var tint);
+                sr.sprite = ArtLibrary.TerrainSprite(_state.Map, h, out var tint);
                 sr.color = tint;
                 // hexy dole překrývají ty nahoře (přesahy stromů, střech)
                 sr.sortingOrder = -1000 + Mathf.RoundToInt(-go.transform.position.y * 4f);
@@ -666,12 +679,15 @@ namespace Qvar.Game
             {
                 var t = _state.Map[_hoverHex.Value];
                 GUILayout.Label(TerrainRules.DisplayName(t), _title);
-                GUILayout.Label($"Pěchota: pohyb {Cost(MoveType.Foot, t)}, obrana {TerrainRules.Get(MoveType.Foot, t).Defense} %", _small);
-                GUILayout.Label($"Lehcí: pohyb {Cost(MoveType.Light, t)}, obrana {TerrainRules.Get(MoveType.Light, t).Defense} %", _small);
+                GUILayout.Label($"Pěchota {Stat(MoveType.Foot, t)}   Jízda {Stat(MoveType.Mounted, t)}   Lehcí {Stat(MoveType.Light, t)}", _small);
+                GUILayout.Label($"Letci {Stat(MoveType.Flyer, t)}   Obři {Stat(MoveType.Large, t)}   Zvířata {Stat(MoveType.Beast, t)}", _small);
+                if (TerrainRules.Vision(t) != 0 || TerrainRules.Conceals(t))
+                    GUILayout.Label((TerrainRules.Vision(t) != 0 ? $"Dohled {TerrainRules.Vision(t):+0;-0}. " : "") +
+                                    (TerrainRules.Conceals(t) ? "Maskování (připravuje se)." : ""), _small);
                 if (TerrainRules.IsVillage(t))
                 {
                     int owner = _state.Map.VillageOwner(_hoverHex.Value);
-                    GUILayout.Label("Vesnice: +2 zlata za kolo, léčí 8 HP. " +
+                    GUILayout.Label("+2 zlata za kolo, léčí 8 HP. " +
                                     (owner < 0 ? "Nikomu nepatří." : $"Patří: {_state.Sides[owner].Name}."), _small);
                 }
             }
@@ -683,10 +699,10 @@ namespace Qvar.Game
             GUILayout.EndArea();
         }
 
-        private static string Cost(MoveType m, Terrain t)
+        private static string Stat(MoveType m, Terrain t)
         {
-            int c = TerrainRules.Get(m, t).MoveCost;
-            return c >= TerrainStats.Impassable ? "–" : c.ToString();
+            var st = TerrainRules.Get(m, t);
+            return st.MoveCost >= TerrainStats.Impassable ? "–" : $"{st.MoveCost}/{st.Defense} %";
         }
 
         private void DrawLog(float w, float h)
@@ -731,7 +747,7 @@ namespace Qvar.Game
 
         private void DrawMenu(float w, float h)
         {
-            var r = new Rect(w / 2 - 430, h / 2 - 290, 860, 580);
+            var r = new Rect(w / 2 - 430, h / 2 - 320, 860, 640);
             GUI.Box(r, GUIContent.none, _panel);
             GUILayout.BeginArea(new Rect(r.x + 24, r.y + 16, r.width - 48, r.height - 32));
             GUILayout.Label("Battle for Qvar", _title);
@@ -742,6 +758,13 @@ namespace Qvar.Game
             _aiFactionIdx = FactionColumn("Nepřítel (AI)", _aiFactionIdx);
             GUILayout.EndHorizontal();
             GUILayout.FlexibleSpace();
+            GUILayout.BeginHorizontal();
+            GUILayout.Label("Mapa:", _label, GUILayout.Width(70));
+            for (int i = 0; i < ScenarioNames.Length; i++)
+                if (GUILayout.Button((i == _scenarioIdx ? "» " : "   ") + ScenarioNames[i], _button, GUILayout.Height(34)))
+                    _scenarioIdx = i;
+            GUILayout.EndHorizontal();
+            GUILayout.Space(8);
             if (GUILayout.Button("Do boje", _button, GUILayout.Height(44))) NewGame();
             GUILayout.EndArea();
         }
