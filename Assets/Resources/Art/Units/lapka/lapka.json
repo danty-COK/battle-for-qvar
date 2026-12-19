@@ -22,5 +22,7 @@
       "loop": false,
       "hitFrame": 3
     }
-  }
+  },
+  "faction": "les",
+  "leader": false
 }

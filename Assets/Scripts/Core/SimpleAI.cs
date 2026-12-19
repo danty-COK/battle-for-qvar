@@ -10,6 +10,7 @@ namespace Qvar.Core
         public Unit Unit;
         public HexCoord MoveTo;
         public Unit Target;       // null = jen přesun
+        public Unit Recruited;    // AI právě najala tuto jednotku (žádný přesun ani útok)
         public int WeaponIndex;
         public float Score;
     }
@@ -35,6 +36,9 @@ namespace Qvar.Core
         {
             if (_state.Outcome != GameOutcome.InProgress || _state.CurrentSide != _side) return null;
 
+            var recruited = TryRecruit();
+            if (recruited != null) return new AiAction { Unit = recruited, MoveTo = recruited.Position, Recruited = recruited };
+
             AiAction best = null;
             foreach (var u in _state.UnitsOf(_side).ToList())
             {
@@ -57,9 +61,28 @@ namespace Qvar.Core
         /// <summary>Provede akci na stavu hry (pro testy a automatickou hru bez animací).</summary>
         public CombatResult Execute(AiAction a)
         {
+            if (a.Recruited != null) return null;
             if (a.MoveTo != a.Unit.Position) _state.MoveUnit(a.Unit, a.MoveTo);
             if (a.Target != null && a.Target.IsAlive && a.Unit.IsAlive) return _state.Attack(a.Unit, a.Target, a.WeaponIndex);
             return null;
+        }
+
+        /// <summary>Najme jednotku, které má nejméně (aby armáda byla pestrá), dokud je zlato a místo v hradu.</summary>
+        private Unit TryRecruit()
+        {
+            var side = _state.Sides[_side];
+            if (side.FactionId == null) return null;
+            var affordable = side.Faction.Recruits.Where(id => _state.CanRecruit(_side, id)).ToList();
+            if (affordable.Count == 0) return null;
+            var counts = affordable.ToDictionary(id => id, id => _state.UnitsOf(_side).Count(u => u.Type.Id == id));
+            int min = counts.Values.Min();
+            var pick = affordable.Where(id => counts[id] == min).ToList();
+            var choice = pick[_state.Rng.Next(pick.Count)];
+            // hex hradu nejblíž k nepříteli
+            var enemy = _state.Units.Where(e => e.IsAlive && e.Side != _side).Select(e => e.Position).ToList();
+            var hex = _state.FreeRecruitHexes(_side)
+                .OrderBy(h => enemy.Count == 0 ? 0 : enemy.Min(e => e.DistanceTo(h))).First();
+            return _state.Recruit(_side, choice, hex);
         }
 
         private AiAction BestAttack(Unit u)

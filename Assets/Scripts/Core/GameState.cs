@@ -9,7 +9,9 @@ namespace Qvar.Core
         public int Index;
         public string Name;
         public bool IsAi;
-        public int Gold = 100;
+        public string FactionId;
+        public int Gold = 60;
+        public Faction Faction => UnitDatabase.GetFaction(FactionId);
         public bool Defeated;
     }
 
@@ -44,9 +46,9 @@ namespace Qvar.Core
             Rng = new Random(seed);
         }
 
-        public Side AddSide(string name, bool isAi)
+        public Side AddSide(string name, bool isAi, string factionId = null)
         {
-            var s = new Side { Index = Sides.Count, Name = name, IsAi = isAi };
+            var s = new Side { Index = Sides.Count, Name = name, IsAi = isAi, FactionId = factionId };
             Sides.Add(s);
             return s;
         }
@@ -104,7 +106,7 @@ namespace Qvar.Core
             u.Position = target;
             u.MovesLeft = Math.Max(0, u.MovesLeft - node.Cost);
             u.Rested = false;
-            if (IsInEnemyZoc(target, u.Side)) u.MovesLeft = 0;
+            if (!u.Type.Has(Ability.Skirmisher) && IsInEnemyZoc(target, u.Side)) u.MovesLeft = 0;
 
             if (TerrainRules.IsVillage(Map[target]) && Map.VillageOwner(target) != u.Side)
             {
@@ -113,6 +115,60 @@ namespace Qvar.Core
                 Emit($"{u.Name} zabral vesnici.");
             }
             return path;
+        }
+
+
+        // ------------------------------------------------------------------ najímání
+
+        public Unit Leader(int side) => UnitsOf(side).FirstOrDefault(u => u.IsLeader);
+
+        /// <summary>Hrad propojený s pevností, na které stojí vůdce (prázdný seznam = nelze najímat).</summary>
+        public List<HexCoord> CastleArea(int side)
+        {
+            var area = new List<HexCoord>();
+            var leader = Leader(side);
+            if (leader == null || Map[leader.Position] != Terrain.Keep) return area;
+            var open = new Queue<HexCoord>();
+            open.Enqueue(leader.Position);
+            area.Add(leader.Position);
+            while (open.Count > 0)
+            {
+                var cur = open.Dequeue();
+                foreach (var n in cur.Neighbors())
+                {
+                    if (!Map.InBounds(n) || area.Contains(n)) continue;
+                    var t = Map[n];
+                    if (t != Terrain.Castle && t != Terrain.Keep) continue;
+                    area.Add(n);
+                    open.Enqueue(n);
+                }
+            }
+            return area;
+        }
+
+        public List<HexCoord> FreeRecruitHexes(int side) =>
+            CastleArea(side).Where(h => UnitAt(h) == null).ToList();
+
+        public bool CanRecruit(int side, string typeId)
+        {
+            if (Outcome != GameOutcome.InProgress || side != CurrentSide) return false;
+            var s = Sides[side];
+            if (s.FactionId == null || !s.Faction.Recruits.Contains(typeId)) return false;
+            return s.Gold >= UnitDatabase.Get(typeId).Cost && FreeRecruitHexes(side).Count > 0;
+        }
+
+        /// <summary>Najme jednotku na zadaný (nebo první volný) hex hradu. Najatá jednotka táhne až příští kolo.</summary>
+        public Unit Recruit(int side, string typeId, HexCoord? hex = null)
+        {
+            if (!CanRecruit(side, typeId)) return null;
+            var free = FreeRecruitHexes(side);
+            var target = hex.HasValue && free.Contains(hex.Value) ? hex.Value : free[0];
+            var type = UnitDatabase.Get(typeId);
+            Sides[side].Gold -= type.Cost;
+            var u = new Unit(type, side, target) { MovesLeft = 0, HasAttacked = true, Rested = false };
+            AddUnit(u);
+            Emit($"{Sides[side].Name} najímá: {type.Name}.");
+            return u;
         }
 
         // ------------------------------------------------------------------ souboj
@@ -197,7 +253,7 @@ namespace Qvar.Core
                 foreach (var u in UnitsOf(side.Index))
                 {
                     int heal = 0;
-                    if (TerrainRules.IsVillage(Map[u.Position])) heal = VillageHeal;
+                    if (TerrainRules.IsVillage(Map[u.Position]) || u.Type.Has(Ability.Regenerates)) heal = VillageHeal;
                     if (u.Rested) heal += RestHeal;
                     if (heal > 0 && u.Hp < u.Type.MaxHp)
                     {

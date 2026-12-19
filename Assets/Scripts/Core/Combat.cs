@@ -50,6 +50,15 @@ namespace Qvar.Core
         public float DefenderDeathChance;
     }
 
+    /// <summary>Spočítané parametry souboje (zbraně, zásahy, zranění, pořadí).</summary>
+    public struct CombatSetup
+    {
+        public AttackDef AttackerWeapon, DefenderWeapon;
+        public int AttackerDamage, DefenderDamage;   // zranění za zásah
+        public int AttackerHit, DefenderHit;         // šance zásahu v %
+        public bool DefenderFirst;                   // obránce má první úder
+    }
+
     public static class Combat
     {
         public static int HitChance(GameState state, Unit target)
@@ -58,11 +67,26 @@ namespace Qvar.Core
             return 100 - def;
         }
 
-        public static int DamagePerHit(AttackDef weapon, Unit target)
+        /// <summary>+25 % zranění, když u jednotky stojí spojenecký vůdce vyšší úrovně.</summary>
+        public static bool HasLeadershipBonus(GameState state, Unit u)
         {
+            foreach (var n in u.Position.Neighbors())
+            {
+                var ally = state.UnitAt(n);
+                if (ally != null && ally != u && ally.Side == u.Side && ally.Type.Has(Ability.Leadership) &&
+                    ally.Type.Level > u.Type.Level) return true;
+            }
+            return false;
+        }
+
+        public static int DamagePerHit(GameState state, AttackDef weapon, Unit striker, Unit target, bool charge)
+        {
+            double dmg = weapon.Damage;
+            if (state != null && HasLeadershipBonus(state, striker)) dmg *= 1.25;
+            if (charge) dmg *= 2;
             int res = target.Type.Resistance(weapon.Type);
-            int dmg = (int)Math.Round(weapon.Damage * (100 - res) / 100.0, MidpointRounding.AwayFromZero);
-            return Math.Max(1, dmg);
+            dmg = dmg * (100 - res) / 100.0;
+            return Math.Max(1, (int)Math.Round(dmg, MidpointRounding.AwayFromZero));
         }
 
         /// <summary>Obránce odpoví zbraní stejného dosahu s největším očekávaným zraněním.</summary>
@@ -70,45 +94,78 @@ namespace Qvar.Core
         {
             AttackDef best = null;
             float bestValue = -1;
+            bool charge = attackerWeapon.Has(WeaponSpecial.Charge);
             foreach (var w in defender.Type.Attacks)
             {
                 if (w.Range != attackerWeapon.Range) continue;
-                float value = DamagePerHit(w, attacker) * w.Strikes * HitChance(state, attacker) / 100f;
+                float value = DamagePerHit(state, w, defender, attacker, charge) * w.Strikes * HitChance(state, attacker) / 100f;
                 if (value > bestValue) { bestValue = value; best = w; }
             }
             return best;
         }
 
-        public static CombatResult Resolve(GameState state, Unit attacker, Unit defender, int attackIndex, Random rng)
+        public static CombatSetup Setup(GameState state, Unit attacker, Unit defender, int attackIndex)
         {
             var aw = attacker.Type.Attacks[attackIndex];
             var dw = ChooseDefenderWeapon(state, defender, attacker, aw);
-            var result = new CombatResult { Attacker = attacker, Defender = defender, AttackerWeapon = aw, DefenderWeapon = dw };
-
-            int aHit = HitChance(state, defender), dHit = HitChance(state, attacker);
-            int aDmg = DamagePerHit(aw, defender), dDmg = dw != null ? DamagePerHit(dw, attacker) : 0;
-            int aLeft = aw.Strikes, dLeft = dw?.Strikes ?? 0;
-
-            while ((aLeft > 0 || dLeft > 0) && attacker.IsAlive && defender.IsAlive)
+            bool charge = aw.Has(WeaponSpecial.Charge);
+            var s = new CombatSetup
             {
-                if (aLeft > 0)
+                AttackerWeapon = aw,
+                DefenderWeapon = dw,
+                AttackerDamage = DamagePerHit(state, aw, attacker, defender, charge),
+                DefenderDamage = dw != null ? DamagePerHit(state, dw, defender, attacker, charge) : 0,
+                AttackerHit = HitChance(state, defender),
+                DefenderHit = HitChance(state, attacker),
+                DefenderFirst = dw != null && dw.Has(WeaponSpecial.FirstStrike) && !aw.Has(WeaponSpecial.FirstStrike)
+            };
+            if (aw.Has(WeaponSpecial.Marksman)) s.AttackerHit = Math.Max(s.AttackerHit, 60);
+            return s;
+        }
+
+        /// <summary>
+        /// Odehraje údery. Vrací seznam úderů; HP se mění přes předané reference.
+        /// Sdílí to skutečný souboj i simulace pro náhled a AI.
+        /// </summary>
+        private static void Simulate(CombatSetup s, ref int aHp, ref int dHp, Random rng, List<Strike> log)
+        {
+            int aLeft = s.AttackerWeapon.Strikes, dLeft = s.DefenderWeapon?.Strikes ?? 0;
+            while ((aLeft > 0 || dLeft > 0) && aHp > 0 && dHp > 0)
+            {
+                for (int turn = 0; turn < 2 && aHp > 0 && dHp > 0; turn++)
                 {
-                    aLeft--;
-                    bool hit = rng.Next(100) < aHit;
-                    int dmg = hit ? Math.Min(aDmg, defender.Hp) : 0;
-                    defender.Hp -= dmg;
-                    result.Strikes.Add(new Strike { ByAttacker = true, Hit = hit, Damage = dmg, Killed = !defender.IsAlive });
-                    if (!defender.IsAlive) break;
-                }
-                if (dLeft > 0)
-                {
-                    dLeft--;
-                    bool hit = rng.Next(100) < dHit;
-                    int dmg = hit ? Math.Min(dDmg, attacker.Hp) : 0;
-                    attacker.Hp -= dmg;
-                    result.Strikes.Add(new Strike { ByAttacker = false, Hit = hit, Damage = dmg, Killed = !attacker.IsAlive });
+                    bool attackerTurn = (turn == 0) != s.DefenderFirst;
+                    if (attackerTurn && aLeft > 0)
+                    {
+                        aLeft--;
+                        bool hit = rng.Next(100) < s.AttackerHit;
+                        int dmg = hit ? Math.Min(s.AttackerDamage, dHp) : 0;
+                        dHp -= dmg;
+                        log?.Add(new Strike { ByAttacker = true, Hit = hit, Damage = dmg, Killed = dHp <= 0 });
+                    }
+                    else if (!attackerTurn && dLeft > 0)
+                    {
+                        dLeft--;
+                        bool hit = rng.Next(100) < s.DefenderHit;
+                        int dmg = hit ? Math.Min(s.DefenderDamage, aHp) : 0;
+                        aHp -= dmg;
+                        log?.Add(new Strike { ByAttacker = false, Hit = hit, Damage = dmg, Killed = aHp <= 0 });
+                    }
                 }
             }
+        }
+
+        public static CombatResult Resolve(GameState state, Unit attacker, Unit defender, int attackIndex, Random rng)
+        {
+            var s = Setup(state, attacker, defender, attackIndex);
+            var result = new CombatResult
+            {
+                Attacker = attacker, Defender = defender, AttackerWeapon = s.AttackerWeapon, DefenderWeapon = s.DefenderWeapon
+            };
+            int aHp = attacker.Hp, dHp = defender.Hp;
+            Simulate(s, ref aHp, ref dHp, rng, result.Strikes);
+            attacker.Hp = aHp;
+            defender.Hp = dHp;
 
             AwardXp(attacker, defender);
             AwardXp(defender, attacker);
@@ -128,51 +185,35 @@ namespace Qvar.Core
             }
         }
 
-        /// <summary>Odhad výsledku bez změny stavu (simuluje boj na kopiích HP).</summary>
+        /// <summary>Odhad výsledku bez změny stavu (Monte Carlo na kopiích HP).</summary>
         public static CombatPreview Preview(GameState state, Unit attacker, Unit defender, int attackIndex,
                                            HexCoord? attackerPos = null, int samples = 400)
         {
-            var aw = attacker.Type.Attacks[attackIndex];
             var originalPos = attacker.Position;
             if (attackerPos.HasValue) attacker.Position = attackerPos.Value;
             try
             {
-                var dw = ChooseDefenderWeapon(state, defender, attacker, aw);
+                var s = Setup(state, attacker, defender, attackIndex);
                 var p = new CombatPreview
                 {
-                    AttackerWeapon = aw,
-                    DefenderWeapon = dw,
-                    AttackerDamagePerHit = DamagePerHit(aw, defender),
-                    DefenderDamagePerHit = dw != null ? DamagePerHit(dw, attacker) : 0,
-                    AttackerHitChance = HitChance(state, defender),
-                    DefenderHitChance = HitChance(state, attacker),
+                    AttackerWeapon = s.AttackerWeapon,
+                    DefenderWeapon = s.DefenderWeapon,
+                    AttackerDamagePerHit = s.AttackerDamage,
+                    DefenderDamagePerHit = s.DefenderDamage,
+                    AttackerHitChance = s.AttackerHit,
+                    DefenderHitChance = s.DefenderHit,
                 };
 
                 var rng = new Random(attacker.Id * 7919 + defender.Id * 104729 + attackIndex);
                 long aHpSum = 0, dHpSum = 0;
                 int aDeaths = 0, dDeaths = 0;
-                for (int s = 0; s < samples; s++)
+                for (int i = 0; i < samples; i++)
                 {
                     int aHp = attacker.Hp, dHp = defender.Hp;
-                    int aLeft = aw.Strikes, dLeft = dw?.Strikes ?? 0;
-                    while ((aLeft > 0 || dLeft > 0) && aHp > 0 && dHp > 0)
-                    {
-                        if (aLeft > 0)
-                        {
-                            aLeft--;
-                            if (rng.Next(100) < p.AttackerHitChance) dHp -= p.AttackerDamagePerHit;
-                            if (dHp <= 0) break;
-                        }
-                        if (dLeft > 0)
-                        {
-                            dLeft--;
-                            if (rng.Next(100) < p.DefenderHitChance) aHp -= p.DefenderDamagePerHit;
-                        }
-                    }
-                    aHp = Math.Max(0, aHp); dHp = Math.Max(0, dHp);
+                    Simulate(s, ref aHp, ref dHp, rng, null);
                     aHpSum += aHp; dHpSum += dHp;
-                    if (aHp == 0) aDeaths++;
-                    if (dHp == 0) dDeaths++;
+                    if (aHp <= 0) aDeaths++;
+                    if (dHp <= 0) dDeaths++;
                 }
                 p.ExpectedAttackerHp = aHpSum / (float)samples;
                 p.ExpectedDefenderHp = dHpSum / (float)samples;

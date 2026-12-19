@@ -45,7 +45,7 @@ namespace Qvar.Core
                     int cost = curNode.Cost + step;
                     if (cost > unit.MovesLeft) continue;
 
-                    bool stops = state.IsInEnemyZoc(n, unit.Side);
+                    bool stops = !unit.Type.Has(Ability.Skirmisher) && state.IsInEnemyZoc(n, unit.Side);
                     if (result.TryGetValue(n, out var existing) && existing.Cost <= cost) continue;
 
                     result[n] = new Node { Cost = cost, From = cur, Stops = stops };

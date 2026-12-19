@@ -29,12 +29,15 @@ Kliknutím na nepřítele (červeně zvýrazněný) se otevře okno útoku s vol
 ## Co prototyp umí
 
 - Hexová mapa 16×12 (flat-top, odd-q), terény s cenou pohybu a obranou podle typu jednotky
-- Jednotky: Kapitán, Kopiník, Kušiník (hráč) proti Náčelníkovi lapků a Lapkům (AI)
+- 4 frakce s vlastním vůdcem a 3 typy rekrutů: Lesní aliance, Královská čistka, Odboj zvířat, Entity folkloru. Frakci pro sebe i pro AI vybíráš v úvodní nabídce
+- Najímání: vůdce stojící v pevnosti najímá na volná pole hradu (panel vpravo nahoře), AI najímá taky
+- Schopnosti: vůdcovství, regenerace, uhýbání zónám kontroly; zvláštnosti zbraní: rozběh, první úder, přesnost
+- Typy pohybu: pěchota, lehcí, jezdectvo, zvířata, letci, velké bytosti, přízraky
 - Pohyb s cenou terénu a zónou kontroly, zabírání vesnic, zlato a údržba
 - Souboj ve stylu Wesnothu: střídavé údery, šance zásahu podle terénu cíle, odolnosti, odveta jen zbraní stejného dosahu
 - Léčení ve vesnicích a odpočinkem, XP za boj
 - Střídání tahů, jednoduchá AI (útočí, kde se to vyplatí, jinak zabírá vesnice a postupuje; vůdce drží pevnost)
-- Výhra: padne náčelník lapků nebo všechny jejich jednotky. Prohra: padne kapitán, nebo dojde 30 kol
+- Výhra: padne nepřátelský vůdce nebo všechny jeho jednotky. Prohra: padne tvůj vůdce, nebo dojde 30 kol
 
 ## Struktura
 
@@ -44,7 +47,7 @@ Assets/
   Scripts/Game/     Unity vrstva: vykreslení, animace, vstup, rozhraní
   Scripts/Editor/   automatické nastavení importu pixel artu
   Resources/Art/    grafika z vizuálního vlákna (terény, overlaye, jednotky + JSON metadata)
-Tests/AiSelfPlay.cs konzolový test jádra: AI hraje samo proti sobě
+Tests/AiSelfPlay.cs konzolový test jádra: AI hraje samo proti sobě za všechny dvojice frakcí
 ```
 
 ## Grafika

@@ -23,6 +23,8 @@
       "hitFrame": 3
     }
   },
+  "faction": "koruna",
+  "leader": false,
   "projectile": {
     "file": "kusisnik_bolt.png",
     "width": 16,

@@ -1,0 +1,38 @@
+{
+  "unit": "skritek",
+  "faction": "folklor",
+  "leader": false,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "pixelsPerUnit": 64,
+  "pivot": [
+    0.5,
+    0.125
+  ],
+  "facing": "right",
+  "animations": {
+    "idle": {
+      "file": "skritek_idle.png",
+      "frames": 4,
+      "fps": 6,
+      "loop": true
+    },
+    "attack": {
+      "file": "skritek_attack.png",
+      "frames": 6,
+      "fps": 12,
+      "loop": false,
+      "hitFrame": 3
+    }
+  },
+  "projectile": {
+    "file": "skritek_stone.png",
+    "width": 16,
+    "height": 8,
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "spawnFrame": 3
+  }
+}

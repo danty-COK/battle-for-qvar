@@ -42,6 +42,7 @@ namespace Qvar.Game
             Unit = unit;
             DisplayHp = unit.Hp;
             _art = ArtLibrary.Unit(unit.Type, unit.Side);
+            transform.localScale = Vector3.one * unit.Type.Scale;
             _sr = gameObject.AddComponent<SpriteRenderer>();
             if (_art.IsPlaceholder) _baseTint = Color.white;
             _sr.color = _baseTint;

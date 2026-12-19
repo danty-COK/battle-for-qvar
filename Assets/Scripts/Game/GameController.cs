@@ -36,11 +36,31 @@ namespace Qvar.Game
         private Unit _attackTarget;
         private HexCoord _attackFrom;
 
-        private static readonly Color[] SideColors =
+        private static readonly Dictionary<string, Color> FactionColors = new Dictionary<string, Color>
         {
-            new Color(0.78f, 0.62f, 0.32f),  // Kvarská liga – zašlé zlato
-            new Color(0.62f, 0.16f, 0.12f)   // Lesní klany – krev
+            { "les", new Color(0.42f, 0.55f, 0.25f) },      // mech
+            { "koruna", new Color(0.78f, 0.62f, 0.32f) },   // zašlé zlato
+            { "zvirata", new Color(0.72f, 0.38f, 0.16f) },  // rezavá srst
+            { "folklor", new Color(0.55f, 0.5f, 0.72f) }    // bledá fialová
         };
+
+        // výběr frakcí v úvodní nabídce
+        private int _playerFactionIdx = 1;
+        private int _aiFactionIdx = 0;
+        private bool _inMenu = true;
+
+        private Color SideColor(int side)
+        {
+            var f = _state?.Sides[side].FactionId;
+            if (f != null && FactionColors.TryGetValue(f, out var c))
+            {
+                // stejná frakce na obou stranách: AI dostane tmavší odstín
+                if (side > 0 && _state.Sides[0].FactionId == f) c *= 0.6f;
+                c.a = 1f;
+                return c;
+            }
+            return side == 0 ? Color.white : Color.red;
+        }
 
         private class FloatingText
         {
@@ -67,10 +87,16 @@ namespace Qvar.Game
             _cam.transform.position = new Vector3(0, 0, -10);
             _camCtl = _cam.GetComponent<CameraController>() ?? _cam.gameObject.AddComponent<CameraController>();
 
-            NewGame();
+            _inMenu = true;
         }
 
         private void NewGame()
+        {
+            Cleanup();
+            InitGame();
+        }
+
+        private void Cleanup()
         {
             StopAllCoroutines();
             if (_mapRoot != null) Destroy(_mapRoot.gameObject);
@@ -85,12 +111,19 @@ namespace Qvar.Game
             _reach = null;
             _attackTarget = null;
             _busy = false;
+            _state = null;
+        }
 
+        private void InitGame()
+        {
             int seed = Seed != 0 ? Seed : Random.Range(1, int.MaxValue);
-            _state = PrototypeScenario.Create(seed);
+            var factions = UnitDatabase.Factions;
+            _state = PrototypeScenario.Create(seed, factions[_playerFactionIdx].Id, factions[_aiFactionIdx].Id);
+            _inMenu = false;
             _state.Log += AddLog;
             _ai = new SimpleAI(_state, 1);
-            AddLog("Porazte náčelníka lapků. Padne-li kapitán Varn, bitva je ztracena.");
+            AddLog($"{_state.Sides[0].Name} proti {_state.Sides[1].Name}. Zabij nepřátelského vůdce, svého ochraň.");
+            AddLog("Vůdce v pevnosti může najímat na volná pole hradu.");
 
             BuildMap();
             BuildUnits();
@@ -141,7 +174,7 @@ namespace Qvar.Game
         {
             _unitRoot = new GameObject("Units").transform;
             foreach (var u in _state.Units.Where(u => u.IsAlive))
-                _views[u] = UnitView.Create(u, _unitRoot, SideColors[u.Side % SideColors.Length]);
+                _views[u] = UnitView.Create(u, _unitRoot, SideColor(u.Side));
         }
 
         private void RefreshFlags()
@@ -150,7 +183,7 @@ namespace Qvar.Game
             {
                 int owner = _state.Map.VillageOwner(kv.Key);
                 kv.Value.enabled = owner >= 0;
-                if (owner >= 0) kv.Value.color = SideColors[owner % SideColors.Length];
+                if (owner >= 0) kv.Value.color = SideColor(owner);
             }
         }
 
@@ -164,6 +197,7 @@ namespace Qvar.Game
 
         private void Update()
         {
+            if (_inMenu || _state == null) return;
             UpdateFloating();
 
             Vector3 mouseWorld = _cam.ScreenToWorldPoint(Input.mousePosition);
@@ -471,6 +505,13 @@ namespace Qvar.Game
                     continue;
                 }
 
+                if (action.Recruited != null)
+                {
+                    _views[action.Recruited] = UnitView.Create(action.Recruited, _unitRoot, SideColor(action.Recruited.Side));
+                    yield return new WaitForSeconds(0.25f);
+                    continue;
+                }
+
                 var u = action.Unit;
                 UnitView uv;
                 if (_views.TryGetValue(u, out uv) && u.IsAlive)
@@ -540,17 +581,22 @@ namespace Qvar.Game
 
         private void OnGUI()
         {
-            if (_state == null) return;
             InitStyles();
             _uiScale = Mathf.Max(0.75f, Screen.height / 1080f);
             GUI.matrix = Matrix4x4.Scale(new Vector3(_uiScale, _uiScale, 1f));
             float w = Screen.width / _uiScale, h = Screen.height / _uiScale;
             if (Event.current.type == EventType.Layout) _uiRects.Clear();
+            if (_inMenu || _state == null)
+            {
+                DrawMenu(w, h);
+                return;
+            }
 
             DrawFloating();
             DrawTopBar(w);
             DrawUnitPanel(h);
             DrawLog(w, h);
+            DrawRecruitPanel(w);
             if (_attackTarget != null && _selected != null) DrawAttackDialog(w, h);
             if (_state.Outcome != GameOutcome.InProgress) DrawEndScreen(w, h);
         }
@@ -599,7 +645,7 @@ namespace Qvar.Game
             if (_hoverHex.HasValue) u = _state.UnitAt(_hoverHex.Value);
             if (u == null) u = _selected;
 
-            var r = Ui(new Rect(10, h - 210, 360, 200));
+            var r = Ui(new Rect(10, h - 240, 380, 230));
             GUI.Box(r, GUIContent.none, _panel);
             GUILayout.BeginArea(new Rect(r.x + 12, r.y + 8, r.width - 24, r.height - 16));
 
@@ -613,6 +659,7 @@ namespace Qvar.Game
                 GUILayout.Label($"HP <b>{u.Hp}</b>/{u.Type.MaxHp}    XP {u.Xp}/{u.Type.MaxXp}    Pohyb {u.MovesLeft}/{u.Type.Moves}", _label);
                 GUILayout.Label($"{TerrainRules.DisplayName(terrain)}: obrana {def} %", _small);
                 foreach (var a in u.Type.Attacks) GUILayout.Label("• " + a, _small);
+                if (u.Type.Abilities != Ability.None) GUILayout.Label("Schopnosti: " + UnitType.AbilityNames(u.Type.Abilities), _small);
                 GUILayout.Label($"Odolnost: sečné {u.Type.Resistance(DamageType.Blade)} %, bodné {u.Type.Resistance(DamageType.Pierce)} %, drtivé {u.Type.Resistance(DamageType.Impact)} %", _small);
             }
             else if (_hoverHex.HasValue)
@@ -682,6 +729,82 @@ namespace Qvar.Game
             GUILayout.EndArea();
         }
 
+        private void DrawMenu(float w, float h)
+        {
+            var r = new Rect(w / 2 - 430, h / 2 - 290, 860, 580);
+            GUI.Box(r, GUIContent.none, _panel);
+            GUILayout.BeginArea(new Rect(r.x + 24, r.y + 16, r.width - 48, r.height - 32));
+            GUILayout.Label("Battle for Qvar", _title);
+            GUILayout.Space(8);
+            GUILayout.BeginHorizontal();
+            _playerFactionIdx = FactionColumn("Tvoje frakce", _playerFactionIdx);
+            GUILayout.Space(24);
+            _aiFactionIdx = FactionColumn("Nepřítel (AI)", _aiFactionIdx);
+            GUILayout.EndHorizontal();
+            GUILayout.FlexibleSpace();
+            if (GUILayout.Button("Do boje", _button, GUILayout.Height(44))) NewGame();
+            GUILayout.EndArea();
+        }
+
+        private int FactionColumn(string title, int selected)
+        {
+            var factions = UnitDatabase.Factions;
+            GUILayout.BeginVertical(GUILayout.Width(390));
+            GUILayout.Label(title, _label);
+            for (int i = 0; i < factions.Count; i++)
+            {
+                var f = factions[i];
+                string mark = i == selected ? "» " : "   ";
+                if (GUILayout.Button(mark + f.Name, _button, GUILayout.Height(34))) selected = i;
+            }
+            var sel = factions[selected];
+            GUILayout.Space(6);
+            GUILayout.Label(sel.Description, _small);
+            GUILayout.Label("Vůdce: " + UnitDatabase.Get(sel.LeaderId).Name, _small);
+            GUILayout.Label("Rekruti: " + string.Join(", ", sel.Recruits.Select(id =>
+                $"{UnitDatabase.Get(id).Name} ({UnitDatabase.Get(id).Cost})")), _small);
+            GUILayout.EndVertical();
+            return selected;
+        }
+
+        private void DrawRecruitPanel(float w)
+        {
+            var side = _state.Current;
+            if (side.IsAi || _busy || _state.Outcome != GameOutcome.InProgress) return;
+            if (_state.CastleArea(side.Index).Count == 0) return; // vůdce není v pevnosti
+
+            var recruits = side.Faction.Recruits;
+            var r = Ui(new Rect(w - 310, 54, 300, 52 + recruits.Count * 46));
+            GUI.Box(r, GUIContent.none, _panel);
+            GUILayout.BeginArea(new Rect(r.x + 10, r.y + 8, r.width - 20, r.height - 16));
+            GUILayout.Label($"Najmout (volná pole: {_state.FreeRecruitHexes(side.Index).Count})", _label);
+            foreach (var id in recruits)
+            {
+                var t = UnitDatabase.Get(id);
+                GUI.enabled = _state.CanRecruit(side.Index, id);
+                if (GUILayout.Button($"{t.Name} – {t.Cost} zl.", _button, GUILayout.Height(38)))
+                {
+                    var u = _state.Recruit(side.Index, id, PreferredRecruitHex(side.Index));
+                    if (u != null)
+                    {
+                        _views[u] = UnitView.Create(u, _unitRoot, SideColor(u.Side));
+                        RefreshHighlights();
+                    }
+                }
+                GUI.enabled = true;
+            }
+            GUILayout.EndArea();
+        }
+
+        /// <summary>Volné pole hradu pod myší, jinak nejbližší k nepříteli.</summary>
+        private HexCoord? PreferredRecruitHex(int side)
+        {
+            var free = _state.FreeRecruitHexes(side);
+            if (free.Count == 0) return null;
+            var enemies = _state.Units.Where(e => e.IsAlive && e.Side != side).Select(e => e.Position).ToList();
+            return free.OrderBy(h => enemies.Count == 0 ? 0 : enemies.Min(e => e.DistanceTo(h))).First();
+        }
+
         private void DrawEndScreen(float w, float h)
         {
             var r = Ui(new Rect(w / 2 - 220, h / 2 - 90, 440, 180));
@@ -689,8 +812,14 @@ namespace Qvar.Game
             bool win = _state.Outcome == GameOutcome.Victory;
             GUI.Label(new Rect(r.x + 20, r.y + 20, r.width - 40, 40), win ? "Vítězství" : "Porážka", _title);
             GUI.Label(new Rect(r.x + 20, r.y + 60, r.width - 40, 50),
-                win ? "Náčelník lapků padl. Cesta na Qvar je volná." : "Kapitán Varn padl. Liga ztratila velení.", _label);
-            if (GUI.Button(new Rect(r.x + 20, r.y + 120, r.width - 40, 40), "Hrát znovu", _button)) NewGame();
+                win ? $"{_state.Sides[1].Name} ztratili vůdce. Pole patří tobě."
+                    : $"Tvůj vůdce padl. {_state.Sides[0].Name} ztrácí velení.", _label);
+            if (GUI.Button(new Rect(r.x + 20, r.y + 120, (r.width - 50) / 2, 40), "Znovu", _button)) NewGame();
+            if (GUI.Button(new Rect(r.x + 30 + (r.width - 50) / 2, r.y + 120, (r.width - 50) / 2, 40), "Volba frakcí", _button))
+            {
+                Cleanup();
+                _inMenu = true;
+            }
         }
     }
 }

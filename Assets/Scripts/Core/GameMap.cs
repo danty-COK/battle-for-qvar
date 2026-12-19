@@ -93,7 +93,7 @@ namespace Qvar.Core
         }
     }
 
-    /// <summary>Testovací scénář prototypu.</summary>
+    /// <summary>Testovací scénář prototypu: hráč vlevo nahoře, AI vpravo dole.</summary>
     public static class PrototypeScenario
     {
         public static readonly string[] Map =
@@ -108,32 +108,30 @@ namespace Qvar.Core
               "...==.wWW..f=.ff",
               ".v....hh..=..v..",
               "..f.v..ff=..f...",
-              "hh...===...v..cc",
+              "hh...===...v.ccc",
               "mh..f..ff..f..Kh",
               "mmhh..f..f..hhmm",
         };
 
-        public static GameState Create(int seed)
+        private static readonly HexCoord[][] StartPositions =
+        {
+            new[] { new HexCoord(3, 1), new HexCoord(4, 2), new HexCoord(4, 3), new HexCoord(3, 3), new HexCoord(2, 3) },
+            new[] { new HexCoord(14, 10), new HexCoord(13, 10), new HexCoord(12, 9), new HexCoord(13, 8), new HexCoord(15, 8) },
+        };
+
+        public static GameState Create(int seed, string playerFaction = "koruna", string aiFaction = "les")
         {
             var state = new GameState(GameMap.Parse(Map), seed);
-            state.AddSide("Kvarská liga", isAi: false);
-            state.AddSide("Lesní klany", isAi: true);
-
-            // Hráč (strana 0) – levý horní roh
-            state.AddUnit(new Unit(UnitDatabase.Get("captain"), 0, new HexCoord(3, 1), "Kapitán Varn") { IsLeader = true });
-            state.AddUnit(new Unit(UnitDatabase.Get("pikenyr"), 0, new HexCoord(2, 2)));
-            state.AddUnit(new Unit(UnitDatabase.Get("pikenyr"), 0, new HexCoord(4, 2)));
-            state.AddUnit(new Unit(UnitDatabase.Get("kusisnik"), 0, new HexCoord(3, 2)));
-            state.AddUnit(new Unit(UnitDatabase.Get("kusisnik"), 0, new HexCoord(2, 3)));
-
-            // AI (strana 1) – pravý dolní roh
-            state.AddUnit(new Unit(UnitDatabase.Get("bandit_chief"), 1, new HexCoord(14, 10), "Náčelník Hrot") { IsLeader = true });
-            state.AddUnit(new Unit(UnitDatabase.Get("lapka"), 1, new HexCoord(14, 9)));
-            state.AddUnit(new Unit(UnitDatabase.Get("lapka"), 1, new HexCoord(15, 9)));
-            state.AddUnit(new Unit(UnitDatabase.Get("lapka"), 1, new HexCoord(13, 9)));
-            state.AddUnit(new Unit(UnitDatabase.Get("lapka"), 1, new HexCoord(12, 9)));
-            state.AddUnit(new Unit(UnitDatabase.Get("lapka"), 1, new HexCoord(15, 10)));
-
+            var factions = new[] { UnitDatabase.GetFaction(playerFaction), UnitDatabase.GetFaction(aiFaction) };
+            for (int side = 0; side < 2; side++)
+            {
+                var f = factions[side];
+                state.AddSide(f.Name, isAi: side == 1, factionId: f.Id);
+                var pos = StartPositions[side];
+                state.AddUnit(new Unit(UnitDatabase.Get(f.LeaderId), side, pos[0]) { IsLeader = true });
+                for (int i = 0; i < f.StartingUnits.Count && i + 1 < pos.Length; i++)
+                    state.AddUnit(new Unit(UnitDatabase.Get(f.StartingUnits[i]), side, pos[i + 1]));
+            }
             state.StartGame();
             return state;
         }

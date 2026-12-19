@@ -21,7 +21,11 @@ namespace Qvar.Core
     {
         Foot,      // běžná pěchota
         Mounted,   // jezdectvo
-        Light      // zvědové a lehká pěchota
+        Light,     // zvědové a lehká pěchota
+        Beast,     // zmutovaná zvířata: doma v lese a kopcích
+        Flyer,     // letci: všude pohyb 1
+        Large,     // velké bytosti (troll): dobře v kopcích, špatná obrana
+        Spectral   // přízračný pohyb (polednice, morana): všude 1, obrana 50 %
     }
 
     /// <summary>Cena pohybu a obrana pro dvojici (typ pohybu, terén).</summary>
@@ -86,6 +90,42 @@ namespace Qvar.Core
             Set(MoveType.Light, Terrain.Village, 1, 60);
             Set(MoveType.Light, Terrain.Castle, 1, 60);
             Set(MoveType.Light, Terrain.Keep, 1, 60);
+            // Zvířata
+            Set(MoveType.Beast, Terrain.Grass, 1, 40);
+            Set(MoveType.Beast, Terrain.Road, 1, 40);
+            Set(MoveType.Beast, Terrain.Forest, 1, 60);
+            Set(MoveType.Beast, Terrain.Hills, 1, 50);
+            Set(MoveType.Beast, Terrain.Mountains, 2, 60);
+            Set(MoveType.Beast, Terrain.Swamp, 2, 30);
+            Set(MoveType.Beast, Terrain.ShallowWater, 3, 20);
+            Set(MoveType.Beast, Terrain.DeepWater, X, 0);
+            Set(MoveType.Beast, Terrain.Village, 1, 50);
+            Set(MoveType.Beast, Terrain.Castle, 1, 50);
+            Set(MoveType.Beast, Terrain.Keep, 1, 50);
+
+            // Letci
+            foreach (Terrain t in System.Enum.GetValues(typeof(Terrain)))
+                Set(MoveType.Flyer, t, 1, 50);
+            Set(MoveType.Flyer, Terrain.Mountains, 1, 60);
+            Set(MoveType.Flyer, Terrain.Forest, 1, 40);
+
+            // Velké bytosti
+            Set(MoveType.Large, Terrain.Grass, 1, 30);
+            Set(MoveType.Large, Terrain.Road, 1, 30);
+            Set(MoveType.Large, Terrain.Forest, 2, 40);
+            Set(MoveType.Large, Terrain.Hills, 1, 50);
+            Set(MoveType.Large, Terrain.Mountains, 2, 60);
+            Set(MoveType.Large, Terrain.Swamp, 2, 20);
+            Set(MoveType.Large, Terrain.ShallowWater, 2, 20);
+            Set(MoveType.Large, Terrain.DeepWater, X, 0);
+            Set(MoveType.Large, Terrain.Village, 1, 40);
+            Set(MoveType.Large, Terrain.Castle, 1, 40);
+            Set(MoveType.Large, Terrain.Keep, 1, 40);
+
+            // Přízraky
+            foreach (Terrain t in System.Enum.GetValues(typeof(Terrain)))
+                Set(MoveType.Spectral, t, 1, 50);
+            Set(MoveType.Spectral, Terrain.DeepWater, 2, 50);
         }
 
         private static void Set(MoveType m, Terrain t, int cost, int def) =>
